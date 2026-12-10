@@ -22,7 +22,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "com.cifpvg.desafio2"
-            packageVersion = "1.0.0"
+            packageVersion = libs.versions.appDesktop.get()
         }
     }
 }
