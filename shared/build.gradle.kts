@@ -8,7 +8,16 @@ plugins {
 }
 
 kotlin {
-    jvm()
+    // Tarea 4 -> Configurar JVM y empaquetado de Desktop
+    // Java 17 para el jvmTarget
+    jvmToolchain(libs.versions.jvmTarget.get().toInt())
+
+    jvm {
+        compilerOptions {
+            jvmTarget = JvmTarget.fromTarget(libs.versions.jvmTarget.get())
+        }
+    }
+    //-------
     android {
         namespace = "com.cifpvg.desafio2.shared"
         compileSdk {
