@@ -1,17 +1,27 @@
-# Tarea 7 - Repositorios Firestore
+# Tarea 8 - Cargar dioses y parámetros iniciales
 
-Hay que hacer los repositorios para leer y guardar en Firestore. Firebase ya funciona y los modelos están en com.cifpvg.desafio2.Models (Usuario, Atributos y Prueba). Usuario vale para humanos y dioses, se distinguen por el rol, y van todos en la colección "usuarios".
+Al abrir la app tienen que estar en Firestore los tres dioses y la configuración. Si ya están, no se tocan.
 
-Los repositorios van en una carpeta Repositories al lado de Models. Sin carpeta data y sin interfaces, solo dos clases:
+## Dioses
+Usuario con rol `"dios"` en la colección `"usuarios"`, con id fijo y email `<id>@olimpo.com`:
+- `zeus`: Zeus, atributos `5, 3, 1, 2, 5`
+- `poseidon`: Poseidón, atributos `5, 4, 2, 2, 5`
+- `hades`: Hades, atributos `5, 4, 4, 4, 2`
 
-UsuarioRepository (colección "usuarios"): getUsuario, crearUsuario, actualizarUsuario y getHumanosDeDios (filtrando por diosProtectorId).
+## Configuración
+- Modelo `Configuracion` (`destinoMinimoEliseo = 50`, `porcentajePalabrasClave = 70`).
+- Guardado en el documento `"general"` de la colección `"configuracion"`.
+- Repositorio `ConfiguracionRepository` sencillo como los demás.
 
-PruebaRepository (colección "pruebas"): getPrueba, crearPrueba, actualizarPrueba y getPruebasDeDios (filtrando por diosId).
+## Repositorios e inicialización
+- En `UsuarioRepository` añadir `existeUsuario(id)`.
+- Para guardar los dioses usar `actualizarUsuario`.
+- Crear `DatosIniciales.kt` en `com.cifpvg.desafio2` (no en `Repositories`, porque no es un repositorio) con una función `suspend cargarDatosIniciales()` que cree lo que falte usando los repositorios.
+- Llamarla justo después de inicializar Firebase, en `MainActivity` para Android y en `main()` para Desktop, sin bloquear la apertura de la app.
+- Si falla, que se escriba el error por consola.
 
-Lo quiero sencillo: cada clase con una propiedad para su colección y funciones suspend de dos o tres líneas que devuelvan Result usando runCatching. Al crear, que devuelva el id que genera Firestore, y al leer, que meta el id del documento en el objeto con copy. Usa GitLive, que es lo que ya tenemos.
-
-En los modelos solo hace falta añadir @Serializable y cambiar palabrasClave de Prueba a List<String> = emptyList().
-
-No hagas pantallas, ViewModels, datos iniciales ni archivos de prueba, y no toques Gradle ni Firebase salvo que falte el plugin de serialización. Sin comentarios de "más adelante" ni cosas que no se han pedido.
-
-Antes de empezar dime qué archivos vas a crear o cambiar. Al acabar comprueba que compila Android y que arranca Desktop, y apunta en LOG.md lo que has hecho.
+## Reglas y seguimiento
+- No hacer pantallas ni cambiar los otros modelos.
+- Código corto y sin comentarios de "más adelante".
+- Antes de empezar indicar qué archivos se van a tocar.
+- Al acabar probar Android y Desktop y apuntarlo en `LOG.md`.

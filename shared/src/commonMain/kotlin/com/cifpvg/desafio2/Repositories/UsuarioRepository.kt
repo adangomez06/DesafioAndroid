@@ -11,6 +11,10 @@ class UsuarioRepository {
         collection.document(id).get().data<Usuario>().copy(id = id)
     }
 
+    suspend fun existeUsuario(id: String): Result<Boolean> = runCatching {
+        collection.document(id).get().exists
+    }
+
     suspend fun crearUsuario(usuario: Usuario): Result<String> = runCatching {
         val ref = collection.add(usuario)
         ref.id

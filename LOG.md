@@ -34,3 +34,38 @@ Nota: el usuario confirmó opción B (mínimo para compilar/arrancar) porque en 
 ### Comprobaciones
 - Compila Android: sí (`assembleDebug` exitoso).
 - Arranca Desktop: sí, arranque confirmado por ejecución de `:desktopApp:run`/proceso activo; no se validó funcionalidad de Firestore en runtime porque la tarea no lo pedía y no hay UI/repos conectados.
+
+## Tarea 8 - Cargar dioses y parámetros iniciales
+
+### Qué se hizo
+- Se creó el modelo `Configuracion` y el repositorio `ConfiguracionRepository` para la colección `configuracion`.
+- Se añadió `existeUsuario(id)` en `UsuarioRepository`.
+- Se creó `DatosIniciales.kt` en `com.cifpvg.desafio2` con `suspend fun cargarDatosIniciales()` para crear solo lo que falte (idempotente).
+- Se llamó a `cargarDatosIniciales()` al iniciar Android (`MainActivity`) y Desktop (`main()`), sin bloquear la apertura y escribiendo el error por consola si falla.
+
+### Datos iniciales cargados (si no existen)
+- Dioses en colección `usuarios` (rol `dios`, id fijo, email `<id>@olimpo.com`):
+  - `zeus` / Zeus / atributos `5,3,1,2,5`
+  - `poseidon` / Poseidón / atributos `5,4,2,2,5`
+  - `hades` / Hades / atributos `5,4,4,4,2`
+- Configuración en `configuracion/general`: `destinoMinimoEliseo=50`, `porcentajePalabrasClave=70`.
+
+### Archivos creados/cambiados
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Models/Configuracion.kt`
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Repositories/ConfiguracionRepository.kt`
+- Cambiado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Repositories/UsuarioRepository.kt` (añadido `existeUsuario`).
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/DatosIniciales.kt`
+- Cambiado: `androidApp/src/main/kotlin/com/cifpvg/desafio2/MainActivity.kt` (llamada a carga inicial en corrutina, con captura de error por consola).
+- Cambiado: `desktopApp/src/main/kotlin/com/cifpvg/desafio2/main.kt` (llamada a carga inicial en corrutina IO, con captura de error por consola).
+
+### Problemas y solución
+- No hubo errores de compilación.
+- Al arrancar Desktop, la carga inicial falló en runtime con: `Default FirebaseApp is not initialized in this process null. Make sure to call FirebaseApp.initializeApp(Context) first.` El error se capturó y se mostró por consola (`Error al cargar datos iniciales: ...`) sin bloquear la apertura de la app, cumpliendo lo pedido. No se añadió inicialización de Firebase porque la tarea indica no tocarla salvo que se pida; el proyecto no tiene init explícita de Firebase en `main.kt` (Android depende del auto-init de google-services). La escritura real en Firestore queda pendiente de un entorno con Firebase inicializado correctamente.
+
+### Comandos ejecutados
+- `$env:ANDROID_HOME="C:\Users\gabri\AppData\Local\Android\Sdk"; .\gradlew :androidApp:assembleDebug` -> BUILD SUCCESSFUL.
+- `.\gradlew :desktopApp:run` (arranque en background con log) -> `:desktopApp:run` en ejecución; se observó el mensaje de error capturado por consola; proceso terminado manualmente tras confirmar arranque.
+
+### Comprobaciones
+- Compila Android: sí (`:androidApp:assembleDebug` exitoso).
+- Arranca Desktop: sí (tarea `:desktopApp:run` llegó a ejecutar la app). No se comprobó la inserción en Firestore por falta de inicialización Firebase efectiva en Desktop en el estado actual del proyecto.
