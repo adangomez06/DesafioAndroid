@@ -8,7 +8,6 @@ plugins {
 }
 
 kotlin {
-    // Tarea 4 -> Configurar JVM y empaquetado de Desktop
     // Java 17 para el jvmTarget
     jvmToolchain(libs.versions.jvmTarget.get().toInt())
 
