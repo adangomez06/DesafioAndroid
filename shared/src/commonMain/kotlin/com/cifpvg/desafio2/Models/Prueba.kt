@@ -1,6 +1,8 @@
 package com.cifpvg.desafio2.Models
 
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Prueba(
     val id: String = "", // id del documento en Firestore
     val diosId: String = "",
@@ -11,5 +13,5 @@ data class Prueba(
     val dificultad: Int = 50,
     val destinoAcierto: Int = 10,
     val destinoFallo: Int = -10,
-    val palabrasClave: ArrayList<String>
+    val palabrasClave: List<String> = emptyList()
 )
