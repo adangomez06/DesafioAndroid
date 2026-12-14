@@ -1,0 +1,7 @@
+package com.cifpvg.desafio2.Navigation
+
+object Destinations {
+    const val LOGIN = "login"
+    const val REGISTRO = "registro"
+    const val HOME = "home"
+}

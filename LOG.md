@@ -69,3 +69,36 @@ Nota: el usuario confirmó opción B (mínimo para compilar/arrancar) porque en 
 ### Comprobaciones
 - Compila Android: sí (`:androidApp:assembleDebug` exitoso).
 - Arranca Desktop: sí (tarea `:desktopApp:run` llegó a ejecutar la app). No se comprobó la inserción en Firestore por falta de inicialización Firebase efectiva en Desktop en el estado actual del proyecto.
+
+## Tarea 9 - Navegación y tema base
+
+### Qué se hizo
+- Se añadió la dependencia de navegación JetBrains (`navigation-compose`) para Compose Multiplatform en `commonMain`.
+- Se creó la carpeta `Navigation` con las rutas y el `NavHost` provisional.
+- Se creó la carpeta `Theme` con colores azul marino/dorado y `OlimpoTheme` (esquema claro/oscuro según el sistema).
+- Se dejó `App.kt` con `OlimpoTheme` y `AppNavHost`, quitando la plantilla del botón "Click me!".
+
+### Dependencias / Gradle
+- `gradle/libs.versions.toml`: añadida versión `navigation-compose = "2.9.1"` y librería `org.jetbrains.androidx.navigation:navigation-compose`.
+- `shared/build.gradle.kts`: añadida `implementation(libs.navigation.compose)` en `commonMain` (sin tocar más configuración).
+
+### Archivos creados/cambiados
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Navigation/Destinations.kt` (`LOGIN`, `REGISTRO`, `HOME`).
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Navigation/AppNavHost.kt` (`NavHost` con `startDestination = LOGIN` y 3 `composable` con `Text` provisional).
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Theme/Color.kt` (paleta azul marino/dorado, claro y oscuro).
+- Creado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Theme/Theme.kt` (`OlimpoTheme` con `MaterialTheme` y `isSystemInDarkTheme()`).
+- Cambiado: `shared/src/commonMain/kotlin/com/cifpvg/desafio2/App.kt` (usa `OlimpoTheme { AppNavHost() }`; se eliminó la plantilla).
+- Cambiado: `gradle/libs.versions.toml` y `shared/build.gradle.kts` (dependencia de navegación).
+- Cambiado: `LOG.md` (esta entrada).
+
+### Problemas y solución
+- No hubo errores de compilación. La versión elegida de `navigation-compose` (2.9.1, JetBrains) resolvió y compiló con la configuración actual del proyecto (Compose Multiplatform 1.13.0).
+- Al arrancar Desktop apareció el mismo error ya conocido de Firebase no inicializado (`Default FirebaseApp is not initialized...`) capturado por `cargarDatosIniciales()` y mostrado por consola; no bloquea la apertura y no está relacionado con esta tarea.
+
+### Comandos ejecutados
+- `$env:ANDROID_HOME="C:\Users\gabri\AppData\Local\Android\Sdk"; .\gradlew :androidApp:assembleDebug` -> BUILD SUCCESSFUL.
+- `.\gradlew :desktopApp:run` (con salida a log temporal) -> la app llegó a ejecutar `:desktopApp:run` y mostró el error conocido de Firebase capturado por consola; proceso terminado manualmente tras confirmar arranque.
+
+### Comprobaciones
+- Compila Android: sí (`:androidApp:assembleDebug` exitoso).
+- Arranca Desktop: sí (`:desktopApp:run` ejecutó la app). Se confirmó arranque por la ejecución de la tarea y el log de runtime; se cerró manualmente. No se tocaron Firebase ni otras pantallas/ViewModels.
