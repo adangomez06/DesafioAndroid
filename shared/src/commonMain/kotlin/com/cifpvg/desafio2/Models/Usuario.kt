@@ -7,6 +7,7 @@ data class Usuario(
     val id: String = "",
     val nombre: String = "",
     val email: String = "",
+    val contrasena: String = "",
     val rol: String = "", // humano/dios
     val destino: Int = 0,
     val diosProtectorId: String = "",
