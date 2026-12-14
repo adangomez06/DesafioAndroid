@@ -56,3 +56,13 @@ fun DialogoInfo(titulo: String, mensaje: String, onCerrar: () -> Unit) {
         confirmButton = { TextButton(onClick = onCerrar) { Text("Aceptar") } }
     )
 }
+
+fun mensajeDeError(e: Throwable): String {
+    val mensaje = e.message ?: ""
+    if (mensaje.contains("unavailable", ignoreCase = true) ||
+        mensaje.contains("offline", ignoreCase = true)
+    ) {
+        return "Sin conexión a internet"
+    }
+    return "Ha ocurrido un error, inténtalo de nuevo"
+}
