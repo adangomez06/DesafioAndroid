@@ -11,6 +11,12 @@ class UsuarioRepository {
         collection.document(id).get().data<Usuario>().copy(id = id)
     }
 
+    suspend fun getUsuarioPorEmail(email: String): Result<Usuario?> = runCatching {
+        collection.where { "email" equalTo email }.get().documents.firstOrNull()?.let {
+            it.data<Usuario>().copy(id = it.id)
+        }
+    }
+
     suspend fun existeUsuario(id: String): Result<Boolean> = runCatching {
         collection.document(id).get().exists
     }

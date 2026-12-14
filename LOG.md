@@ -102,3 +102,23 @@ Nota: el usuario confirmó opción B (mínimo para compilar/arrancar) porque en 
 ### Comprobaciones
 - Compila Android: sí (`:androidApp:assembleDebug` exitoso).
 - Arranca Desktop: sí (`:desktopApp:run` ejecutó la app). Se confirmó arranque por la ejecución de la tarea y el log de runtime; se cerró manualmente. No se tocaron Firebase ni otras pantallas/ViewModels.
+
+## Tarea 10 - UsuarioRepository: buscar usuario por email
+
+### Qué se hizo
+- Se añadió el campo `contrasena` al modelo `Usuario`.
+- Se añadió `getUsuarioPorEmail(email)` en `UsuarioRepository` para buscar en `usuarios` por email y devolver el primer resultado o `null`.
+
+### Archivos cambiados
+- `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Models/Usuario.kt` (añadido `contrasena: String = ""` debajo de `email`).
+- `shared/src/commonMain/kotlin/com/cifpvg/desafio2/Repositories/UsuarioRepository.kt` (añadida función `suspend fun getUsuarioPorEmail(email: String): Result<Usuario?>` con `runCatching`, consulta por `email` y `copy(id = it.id)`).
+
+### Problemas y solución
+- No hubo problemas de compilación.
+
+### Comandos ejecutados
+- `$env:ANDROID_HOME="C:\Users\gabri\AppData\Local\Android\Sdk"; .\gradlew :androidApp:assembleDebug` -> BUILD SUCCESSFUL.
+
+### Comprobaciones
+- Compila Android: sí (`:androidApp:assembleDebug` exitoso).
+- No se tocó ningún otro repositorio ni pantallas.
