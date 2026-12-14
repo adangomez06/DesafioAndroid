@@ -2,6 +2,7 @@ package com.cifpvg.desafio2.Screens.Login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.cifpvg.desafio2.Components.mensajeDeError
 import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
 import com.cifpvg.desafio2.Session.SessionManager
@@ -36,8 +37,7 @@ class LoginViewModel(
                         _usuarioLogueado.value = usuario
                     }
                 }
-                .onFailure { _error.value = it.message ?: "Error desconocido" }
-
+                .onFailure { _error.value = mensajeDeError(it) }
             _isLoading.value = false
         }
     }

@@ -2,6 +2,7 @@ package com.cifpvg.desafio2.Screens.Registro
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.cifpvg.desafio2.Components.mensajeDeError
 import com.cifpvg.desafio2.Models.Atributos
 import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
@@ -45,7 +46,7 @@ class RegistroViewModel(
                     if (existente != null) _error.value = "Ya existe un usuario con ese correo"
                     else crearHumano(nombre, email, contrasena)
                 }
-                .onFailure { _error.value = it.message ?: "Error desconocido" }
+                .onFailure { _error.value = mensajeDeError(it) }
             _isLoading.value = false
         }
     }
@@ -67,7 +68,7 @@ class RegistroViewModel(
         )
         repository.crearUsuario(humano)
             .onSuccess { _registroCompletado.value = true }
-            .onFailure { _error.value = it.message ?: "Error" }
+            .onFailure { _error.value = mensajeDeError(it) }
     }
 
     fun limpiarError() {
