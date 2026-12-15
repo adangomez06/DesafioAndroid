@@ -1,0 +1,38 @@
+<resources>
+    <string name="desafio_olimpo">Desafío Olimpo</string>
+    <string name="inicia_sesion">Inicia sesión</string>
+    <string name="correo">Correo</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="rellena_correo_contrasena">Rellena correo y contraseña</string>
+    <string name="entrar">Entrar</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+
+    <string name="registro">Registro</string>
+    <string name="nombre">Nombre</string>
+    <string name="registrarme">Registrarme</string>
+    <string name="volver_al_login">Volver al login</string>
+
+    <string name="inicio">Inicio</string>
+    <string name="perfil">Perfil</string>
+    <string name="menu">Menú</string>
+    <string name="opciones">Opciones</string>
+    <string name="mi_perfil">Mi perfil</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="confirmar_cerrar_sesion">¿Seguro que quieres cerrar sesión?</string>
+    <string name="si">Sí</string>
+    <string name="cancelar">Cancelar</string>
+
+    <string name="no_sesion_iniciada">No hay ninguna sesión iniciada</string>
+    <string name="atributos">Atributos</string>
+    <string name="perfil_nombre">Nombre: %1$s</string>
+    <string name="perfil_correo">Correo: %1$s</string>
+    <string name="perfil_rol">Rol: %1$s</string>
+    <string name="atributo_sabiduria">Sabiduría: %1$d</string>
+    <string name="atributo_nobleza">Nobleza: %1$d</string>
+    <string name="atributo_virtud">Virtud: %1$d</string>
+    <string name="atributo_maldad">Maldad: %1$d</string>
+    <string name="atributo_audacia">Audacia: %1$d</string>
+
+    <string name="home_humano">Home humano: %1$s</string>
+    <string name="home_dios">Home dios: %1$s</string>
+</resources>

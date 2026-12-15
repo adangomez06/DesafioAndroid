@@ -24,6 +24,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.contrasena
+import desafio2.shared.generated.resources.correo
+import desafio2.shared.generated.resources.crear_cuenta
+import desafio2.shared.generated.resources.desafio_olimpo
+import desafio2.shared.generated.resources.entrar
+import desafio2.shared.generated.resources.inicia_sesion
+import desafio2.shared.generated.resources.rellena_correo_contrasena
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun LoginScreen(
@@ -36,6 +45,7 @@ fun LoginScreen(
     var email by rememberSaveable { mutableStateOf("") }
     var contrasena by rememberSaveable { mutableStateOf("") }
     var formError by rememberSaveable { mutableStateOf<String?>(null) }
+    val textoRellenaCampos = stringResource(Res.string.rellena_correo_contrasena)
 
     // Estado de la operación de login
     val isLoading by viewModel.isLoading.collectAsState()
@@ -54,14 +64,14 @@ fun LoginScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Desafío Olimpo",
+            text = stringResource(Res.string.desafio_olimpo),
             style = MaterialTheme.typography.headlineMedium
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Inicia sesión",
+            text = stringResource(Res.string.inicia_sesion),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -70,7 +80,7 @@ fun LoginScreen(
         TextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Correo") },
+            label = { Text(stringResource(Res.string.correo)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -80,7 +90,7 @@ fun LoginScreen(
         TextField(
             value = contrasena,
             onValueChange = { contrasena = it },
-            label = { Text("Contraseña") },
+            label = { Text(stringResource(Res.string.contrasena)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth()
@@ -101,7 +111,7 @@ fun LoginScreen(
         Button(
             onClick = {
                 if (email.isBlank() || contrasena.isBlank()) {
-                    formError = "Rellena correo y contraseña"
+                    formError = textoRellenaCampos
                 } else {
                     formError = null
                     viewModel.login(
@@ -116,7 +126,7 @@ fun LoginScreen(
             if (isLoading) {
                 CircularProgressIndicator()
             } else {
-                Text("Entrar")
+                Text(stringResource(Res.string.entrar))
             }
         }
 
@@ -126,7 +136,7 @@ fun LoginScreen(
             onClick = onIrARegistro,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Crear cuenta")
+            Text(stringResource(Res.string.crear_cuenta))
         }
     }
 }

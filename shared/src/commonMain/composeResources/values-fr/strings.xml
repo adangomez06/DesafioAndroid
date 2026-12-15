@@ -1,0 +1,38 @@
+<resources>
+    <string name="desafio_olimpo">Défi Olympe</string>
+    <string name="inicia_sesion">Connexion</string>
+    <string name="correo">E-mail</string>
+    <string name="contrasena">Mot de passe</string>
+    <string name="rellena_correo_contrasena">Remplis l\'e-mail et le mot de passe</string>
+    <string name="entrar">Se connecter</string>
+    <string name="crear_cuenta">Créer un compte</string>
+
+    <string name="registro">Inscription</string>
+    <string name="nombre">Nom</string>
+    <string name="registrarme">M\'inscrire</string>
+    <string name="volver_al_login">Retour à la connexion</string>
+
+    <string name="inicio">Accueil</string>
+    <string name="perfil">Profil</string>
+    <string name="menu">Menu</string>
+    <string name="opciones">Options</string>
+    <string name="mi_perfil">Mon profil</string>
+    <string name="cerrar_sesion">Se déconnecter</string>
+    <string name="confirmar_cerrar_sesion">Es-tu sûr de vouloir te déconnecter ?</string>
+    <string name="si">Oui</string>
+    <string name="cancelar">Annuler</string>
+
+    <string name="no_sesion_iniciada">Aucune session ouverte</string>
+    <string name="atributos">Attributs</string>
+    <string name="perfil_nombre">Nom : %1$s</string>
+    <string name="perfil_correo">E-mail : %1$s</string>
+    <string name="perfil_rol">Rôle : %1$s</string>
+    <string name="atributo_sabiduria">Sagesse : %1$d</string>
+    <string name="atributo_nobleza">Noblesse : %1$d</string>
+    <string name="atributo_virtud">Vertu : %1$d</string>
+    <string name="atributo_maldad">Malice : %1$d</string>
+    <string name="atributo_audacia">Audace : %1$d</string>
+
+    <string name="home_humano">Accueil humain : %1$s</string>
+    <string name="home_dios">Accueil dieu : %1$s</string>
+</resources>

@@ -37,19 +37,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.cifpvg.desafio2.Navigation.Destinations
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.cancelar
+import desafio2.shared.generated.resources.cerrar_sesion
+import desafio2.shared.generated.resources.confirmar_cerrar_sesion
+import desafio2.shared.generated.resources.inicio
+import desafio2.shared.generated.resources.menu
+import desafio2.shared.generated.resources.mi_perfil
+import desafio2.shared.generated.resources.opciones
+import desafio2.shared.generated.resources.perfil
+import desafio2.shared.generated.resources.si
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 
 // Cada opción del menú: a dónde va, qué texto lleva y qué icono
 data class ItemMenu(val ruta: String, val etiqueta: String, val icono: ImageVector)
-
-// El Inicio es distinto si eres dios o humano
-fun itemsMenu(): List<ItemMenu> {
-    val inicio = if (SessionManager.esDios) Destinations.HOME_DIOS else Destinations.HOME
-    return listOf(
-        ItemMenu(inicio, "Inicio", Icons.Default.Home),
-        ItemMenu(Destinations.PERFIL, "Perfil", Icons.Default.Person)
-    )
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,7 +66,11 @@ fun LayoutPrincipal(
     val scope = rememberCoroutineScope()
     var menuAbierto by remember { mutableStateOf(false) }
     var mostrarCerrarSesion by remember { mutableStateOf(false) }
-    val items = itemsMenu()
+    val inicio = if (SessionManager.esDios) Destinations.HOME_DIOS else Destinations.HOME
+    val items = listOf(
+        ItemMenu(inicio, stringResource(Res.string.inicio), Icons.Default.Home),
+        ItemMenu(Destinations.PERFIL, stringResource(Res.string.perfil), Icons.Default.Person)
+    )
 
     // Menú lateral
     ModalNavigationDrawer(
@@ -94,26 +100,26 @@ fun LayoutPrincipal(
                     title = { Text(titulo) },
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                            Icon(Icons.Default.Menu, contentDescription = "Menú")
+                            Icon(Icons.Default.Menu, contentDescription = stringResource(Res.string.menu))
                         }
                     },
                     actions = {
                         IconButton(onClick = { menuAbierto = true }) {
-                            Icon(Icons.Default.MoreVert, contentDescription = "Opciones")
+                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.opciones))
                         }
                         DropdownMenu(
                             expanded = menuAbierto,
                             onDismissRequest = { menuAbierto = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Mi perfil") },
+                                text = { Text(stringResource(Res.string.mi_perfil)) },
                                 onClick = {
                                     menuAbierto = false
                                     onNavegar(Destinations.PERFIL)
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Cerrar sesión") },
+                                text = { Text(stringResource(Res.string.cerrar_sesion)) },
                                 onClick = {
                                     menuAbierto = false
                                     mostrarCerrarSesion = true
@@ -148,16 +154,16 @@ fun LayoutPrincipal(
     if (mostrarCerrarSesion) {
         AlertDialog(
             onDismissRequest = { mostrarCerrarSesion = false },
-            title = { Text("Cerrar sesión") },
-            text = { Text("¿Seguro que quieres cerrar sesión?") },
+            title = { Text(stringResource(Res.string.cerrar_sesion)) },
+            text = { Text(stringResource(Res.string.confirmar_cerrar_sesion)) },
             confirmButton = {
                 TextButton(onClick = {
                     mostrarCerrarSesion = false
                     onCerrarSesion()
-                }) { Text("Sí") }
+                }) { Text(stringResource(Res.string.si)) }
             },
             dismissButton = {
-                TextButton(onClick = { mostrarCerrarSesion = false }) { Text("Cancelar") }
+                TextButton(onClick = { mostrarCerrarSesion = false }) { Text(stringResource(Res.string.cancelar)) }
             }
         )
     }
