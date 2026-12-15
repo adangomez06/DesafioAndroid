@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.cifpvg.desafio2.Components.mensajeDeError
 import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
+import com.cifpvg.desafio2.Seguridad.cifrar
 import com.cifpvg.desafio2.Session.SessionManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,7 +31,7 @@ class LoginViewModel(
 
             repository.getUsuarioPorEmail(email)
                 .onSuccess { usuario ->
-                    if (usuario == null || usuario.contrasena != contrasena) {
+                    if (usuario == null || usuario.contrasena != cifrar(contrasena, email)) { // cifra y compara con el hash
                         _error.value = "Correo o contraseña incorrectos"
                     } else {
                         SessionManager.iniciar(usuario)

@@ -5,6 +5,7 @@ import com.cifpvg.desafio2.Models.Configuracion
 import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.ConfiguracionRepository
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
+import com.cifpvg.desafio2.Seguridad.cifrar
 
 suspend fun cargarDatosIniciales() {
     val usuarioRepository = UsuarioRepository()
@@ -15,6 +16,7 @@ suspend fun cargarDatosIniciales() {
             id = "zeus",
             nombre = "Zeus",
             email = "zeus@olimpo.com",
+            contrasena = cifrar("zeus123", "zeus@olimpo.com"),
             rol = "dios",
             atributos = Atributos(sabiduria = 5, nobleza = 3, virtud = 1, maldad = 2, audacia = 5)
         ),
@@ -22,6 +24,7 @@ suspend fun cargarDatosIniciales() {
             id = "poseidon",
             nombre = "Poseidón",
             email = "poseidon@olimpo.com",
+            contrasena = cifrar("poseidon123", "poseidon@olimpo.com"),
             rol = "dios",
             atributos = Atributos(sabiduria = 5, nobleza = 4, virtud = 2, maldad = 2, audacia = 5)
         ),
@@ -29,6 +32,7 @@ suspend fun cargarDatosIniciales() {
             id = "hades",
             nombre = "Hades",
             email = "hades@olimpo.com",
+            contrasena = cifrar("hades123", "hades@olimpo.com"),
             rol = "dios",
             atributos = Atributos(sabiduria = 5, nobleza = 4, virtud = 4, maldad = 4, audacia = 2)
         )
