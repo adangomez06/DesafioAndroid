@@ -58,7 +58,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.navigation.compose)
-            api(libs.gitlive.firebase.firestore)   // CAMBIO 1: antes era implementation
+            implementation(libs.gitlive.firebase.firestore)   // CAMBIO 1: antes era api
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
