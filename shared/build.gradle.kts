@@ -59,6 +59,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.navigation.compose)
             implementation(libs.gitlive.firebase.firestore)   // CAMBIO 1: antes era api
+            implementation(libs.kotlincrypto.sha2)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

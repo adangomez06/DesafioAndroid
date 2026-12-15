@@ -6,6 +6,7 @@ import com.cifpvg.desafio2.Components.mensajeDeError
 import com.cifpvg.desafio2.Models.Atributos
 import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
+import com.cifpvg.desafio2.Seguridad.cifrar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -55,7 +56,7 @@ class RegistroViewModel(
         val humano = Usuario(
             nombre = nombre.trim(),
             email = email.trim(),
-            contrasena = contrasena,
+            contrasena = cifrar(contrasena, email), // el hash
             rol = "humano",
             diosProtectorId = arrayOf("zeus", "poseidon", "hades").random(),
             atributos = Atributos(
