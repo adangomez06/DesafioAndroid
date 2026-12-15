@@ -1,0 +1,38 @@
+<resources>
+    <string name="desafio_olimpo">Olympus Challenge</string>
+    <string name="inicia_sesion">Log in</string>
+    <string name="correo">Email</string>
+    <string name="contrasena">Password</string>
+    <string name="rellena_correo_contrasena">Fill in email and password</string>
+    <string name="entrar">Sign in</string>
+    <string name="crear_cuenta">Create account</string>
+
+    <string name="registro">Sign up</string>
+    <string name="nombre">Name</string>
+    <string name="registrarme">Sign up</string>
+    <string name="volver_al_login">Back to login</string>
+
+    <string name="inicio">Home</string>
+    <string name="perfil">Profile</string>
+    <string name="menu">Menu</string>
+    <string name="opciones">Options</string>
+    <string name="mi_perfil">My profile</string>
+    <string name="cerrar_sesion">Log out</string>
+    <string name="confirmar_cerrar_sesion">Are you sure you want to log out?</string>
+    <string name="si">Yes</string>
+    <string name="cancelar">Cancel</string>
+
+    <string name="no_sesion_iniciada">No active session</string>
+    <string name="atributos">Attributes</string>
+    <string name="perfil_nombre">Name: %1$s</string>
+    <string name="perfil_correo">Email: %1$s</string>
+    <string name="perfil_rol">Role: %1$s</string>
+    <string name="atributo_sabiduria">Wisdom: %1$d</string>
+    <string name="atributo_nobleza">Nobility: %1$d</string>
+    <string name="atributo_virtud">Virtue: %1$d</string>
+    <string name="atributo_maldad">Evil: %1$d</string>
+    <string name="atributo_audacia">Daring: %1$d</string>
+
+    <string name="home_humano">Human home: %1$s</string>
+    <string name="home_dios">God home: %1$s</string>
+</resources>

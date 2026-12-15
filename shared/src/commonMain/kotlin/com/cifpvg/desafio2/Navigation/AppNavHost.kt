@@ -11,6 +11,12 @@ import com.cifpvg.desafio2.Screens.Login.LoginScreen
 import com.cifpvg.desafio2.Screens.Perfil.PerfilScreen
 import com.cifpvg.desafio2.Screens.Registro.RegistroScreen
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.home_dios
+import desafio2.shared.generated.resources.home_humano
+import desafio2.shared.generated.resources.inicio
+import desafio2.shared.generated.resources.perfil
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AppNavHost() {
@@ -44,29 +50,29 @@ fun AppNavHost() {
         composable(Destinations.HOME) {
             LayoutPrincipal(
                 rutaActual = Destinations.HOME,
-                titulo = "Inicio",
+                titulo = stringResource(Res.string.inicio),
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
-                Text("Home humano: ${SessionManager.usuario?.nombre}")
+                Text(stringResource(Res.string.home_humano, SessionManager.usuario?.nombre ?: ""))
             }
         }
 
         composable(Destinations.HOME_DIOS) {
             LayoutPrincipal(
                 rutaActual = Destinations.HOME_DIOS,
-                titulo = "Inicio",
+                titulo = stringResource(Res.string.inicio),
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
-                Text("Home dios: ${SessionManager.usuario?.nombre}")
+                Text(stringResource(Res.string.home_dios, SessionManager.usuario?.nombre ?: ""))
             }
         }
 
         composable(Destinations.PERFIL) {
             LayoutPrincipal(
                 rutaActual = Destinations.PERFIL,
-                titulo = "Perfil",
+                titulo = stringResource(Res.string.perfil),
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {

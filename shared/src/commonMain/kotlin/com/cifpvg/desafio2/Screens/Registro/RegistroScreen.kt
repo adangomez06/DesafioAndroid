@@ -22,6 +22,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.BotonCarga
 import com.cifpvg.desafio2.Components.TextoError
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.contrasena
+import desafio2.shared.generated.resources.correo
+import desafio2.shared.generated.resources.nombre
+import desafio2.shared.generated.resources.registrarme
+import desafio2.shared.generated.resources.registro
+import desafio2.shared.generated.resources.volver_al_login
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -50,34 +58,34 @@ fun RegistroScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Registro", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(Res.string.registro), style = MaterialTheme.typography.headlineMedium)
 
         TextField(
             value = nombre,
             onValueChange = { nombre = it; viewModel.limpiarError() },
-            label = { Text("Nombre") },
+            label = { Text(stringResource(Res.string.nombre)) },
             singleLine = true
         )
         TextField(
             value = email,
             onValueChange = { email = it; viewModel.limpiarError() },
-            label = { Text("Correo") },
+            label = { Text(stringResource(Res.string.correo)) },
             singleLine = true
         )
         TextField(
             value = contrasena,
             onValueChange = { contrasena = it; viewModel.limpiarError() },
-            label = { Text("Contraseña") },
+            label = { Text(stringResource(Res.string.contrasena)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation()
         )
 
         TextoError(error)
         BotonCarga(
-            texto = "Registrarme",
+            texto = stringResource(Res.string.registrarme),
             cargando = isLoading,
             onClick = { viewModel.registrar(nombre, email, contrasena) }
         )
-        TextButton(onClick = onVolver) { Text("Volver al login") }
+        TextButton(onClick = onVolver) { Text(stringResource(Res.string.volver_al_login)) }
     }
 }
