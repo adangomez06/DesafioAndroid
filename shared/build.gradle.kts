@@ -51,13 +51,14 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
+            implementation(libs.material.icons.core)
             implementation(libs.compose.ui)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.navigation.compose)
-            implementation(libs.gitlive.firebase.firestore)
+            api(libs.gitlive.firebase.firestore)   // CAMBIO 1: antes era implementation
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -70,4 +71,4 @@ kotlin {
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
-}
+}   // CAMBIO 2: aquí ya no va la línea de implementation

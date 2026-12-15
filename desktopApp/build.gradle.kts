@@ -16,6 +16,7 @@ kotlin {
 dependencies {
     implementation(project(":shared"))
 
+    implementation(libs.gitlive.firebase.firestore)
     implementation(libs.compose.ui)
     implementation(libs.kotlinx.coroutinesSwing)
 
