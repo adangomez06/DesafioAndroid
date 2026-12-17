@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +25,7 @@ import com.cifpvg.desafio2.Session.SessionManager
 
 @Composable
 fun InicioHumano(
+    onVerPruebas: () -> Unit,
     vm: InicioHumanoVM = viewModel { InicioHumanoVM() }
 ) {
     val usuario = SessionManager.usuario
@@ -58,6 +60,9 @@ fun InicioHumano(
                         Text("Tienes $pendientes pruebas pendientes")
                     }
                 }
+            }
+            Button(onClick = onVerPruebas) {
+                Text("Ver mis pruebas")
             }
         }
 
