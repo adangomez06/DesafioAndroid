@@ -5,4 +5,7 @@ object Destinations {
     const val REGISTRO = "registro"
     const val HOME = "home"
     const val HOME_DIOS = "home_dios"
-    const val PERFIL = "perfil"}
+    const val PERFIL = "perfil"
+
+    const val PRUEBAS = "pruebas"
+}

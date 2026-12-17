@@ -18,6 +18,7 @@ import desafio2.shared.generated.resources.inicio
 import desafio2.shared.generated.resources.perfil
 import org.jetbrains.compose.resources.stringResource
 import com.cifpvg.desafio2.Screens.Humano.InicioHumano
+import com.cifpvg.desafio2.Screens.Humano.PruebasHumano
 
 @Composable
 fun AppNavHost() {
@@ -55,7 +56,7 @@ fun AppNavHost() {
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
-                InicioHumano()
+                InicioHumano(onVerPruebas = { navController.navigate(Destinations.PRUEBAS) })
             }
         }
 
@@ -78,6 +79,17 @@ fun AppNavHost() {
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
                 PerfilScreen()
+            }
+        }
+
+        composable(Destinations.PRUEBAS) {
+            LayoutPrincipal(
+                rutaActual = Destinations.PRUEBAS,
+                titulo = "Mis pruebas",
+                onNavegar = { navController.irA(it) },
+                onCerrarSesion = { navController.cerrarSesion() }
+            ) {
+                PruebasHumano()
             }
         }
     }
