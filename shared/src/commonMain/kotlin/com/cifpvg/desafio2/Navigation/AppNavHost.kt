@@ -17,6 +17,7 @@ import desafio2.shared.generated.resources.home_humano
 import desafio2.shared.generated.resources.inicio
 import desafio2.shared.generated.resources.perfil
 import org.jetbrains.compose.resources.stringResource
+import com.cifpvg.desafio2.Screens.Humano.InicioHumano
 
 @Composable
 fun AppNavHost() {
@@ -54,7 +55,7 @@ fun AppNavHost() {
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
-                Text(stringResource(Res.string.home_humano, SessionManager.usuario?.nombre ?: ""))
+                InicioHumano()
             }
         }
 
