@@ -9,10 +9,9 @@ import dev.gitlive.firebase.firestore.firestore
 class ResultadoRepo {
     private val resultados = Firebase.firestore.collection("resultados")
     private val usuarios = Firebase.firestore.collection("usuarios")
-
-    // Guarda el resultado en el historial y cambia el destino del humano
-    suspend fun registrarResultado(humano: Usuario, prueba: Prueba, superada: Boolean): Boolean {
+    suspend fun registrarResultado(humano: Usuario, prueba: Prueba, superada: Boolean): Usuario? {
         try {
+            // Si supera la prueba suma destinoAcierto, si no suma destinoFallo
             var destinoObtenido = prueba.destinoFallo
             if (superada) {
                 destinoObtenido = prueba.destinoAcierto
@@ -27,6 +26,7 @@ class ResultadoRepo {
             )
             resultados.add(resultado)
 
+            // Guardar el usuario con el destino nuevo
             val humanoActualizado = Usuario(
                 humano.id,
                 humano.nombre,
@@ -39,9 +39,9 @@ class ResultadoRepo {
             )
             usuarios.document(humano.id).set(humanoActualizado)
 
-            return true
+            return humanoActualizado
         } catch (e: Exception) {
-            return false
+            return null
         }
     }
 
@@ -60,4 +60,6 @@ class ResultadoRepo {
         }
         return historial
     }
+
+
 }

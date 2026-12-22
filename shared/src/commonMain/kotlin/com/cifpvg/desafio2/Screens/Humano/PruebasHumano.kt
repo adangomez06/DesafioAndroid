@@ -20,6 +20,7 @@ import com.cifpvg.desafio2.Models.Prueba
 
 @Composable
 fun PruebasHumano(
+    onResolver: (Prueba) -> Unit,
     vm: PruebasHumanoVM = viewModel { PruebasHumanoVM() }
 ) {
     val cargando = vm.cargando

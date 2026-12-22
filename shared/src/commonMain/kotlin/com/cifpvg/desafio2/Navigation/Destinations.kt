@@ -8,4 +8,6 @@ object Destinations {
     const val PERFIL = "perfil"
 
     const val PRUEBAS = "pruebas"
+
+    const val RESOLVER = "resolver"
 }

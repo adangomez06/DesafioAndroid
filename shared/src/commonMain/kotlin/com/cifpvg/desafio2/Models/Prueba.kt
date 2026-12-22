@@ -13,5 +13,8 @@ data class Prueba(
     val dificultad: Int = 50,
     val destinoAcierto: Int = 10,
     val destinoFallo: Int = -10,
-    val palabrasClave: List<String> = emptyList()
+    val palabrasClave: List<String> = emptyList(),
+    val subtipo: String = "",
+    val opciones: List<String> = emptyList(),
+    val valores: List<Int> = emptyList()
 )
