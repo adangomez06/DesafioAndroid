@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "12127061683",
+    "project_id": "dioses-211bf",
+    "storage_bucket": "dioses-211bf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12127061683:android:0b84f07668f6bd32f992c6",
+        "android_client_info": {
+          "package_name": "com.cifpvg.desafio2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA67wJn3ewOznBzQkPEA0ERVCqohqHXx4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
