@@ -14,5 +14,7 @@ data class Usuario(
     val atributos: Atributos = Atributos(),
     val estaVivo: Boolean = true,
     val fotoUrl: String = "",
-    val fotoPublicId: String = ""
+    val fotoPublicId: String = "",
+    val fallecido: Boolean = false,
+    val destinoFinal: String = ""
 )
