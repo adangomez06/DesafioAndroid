@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.cifpvg.desafio2.Components.LayoutPrincipal
+import com.cifpvg.desafio2.Screens.Dios.FormularioOraculo
 import com.cifpvg.desafio2.Screens.Dios.FormularioPrueba
 import com.cifpvg.desafio2.Screens.Dios.PruebasDios
 import com.cifpvg.desafio2.Session.PruebaSeleccionada
@@ -20,13 +21,21 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
             PruebasDios(
-                onNueva = {
+                onNuevaPuntual = {
                     PruebaSeleccionada.prueba = null
                     navController.navigate(Destinations.FORMULARIO_PRUEBA)
                 },
+                onNuevaOraculo = {
+                    PruebaSeleccionada.prueba = null
+                    navController.navigate(Destinations.FORMULARIO_ORACULO)
+                },
                 onEditar = { prueba ->
                     PruebaSeleccionada.prueba = prueba
-                    navController.navigate(Destinations.FORMULARIO_PRUEBA)
+                    if (prueba.tipo == "oraculo") {
+                        navController.navigate(Destinations.FORMULARIO_ORACULO)
+                    } else {
+                        navController.navigate(Destinations.FORMULARIO_PRUEBA)
+                    }
                 }
             )
         }
@@ -40,6 +49,21 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
             FormularioPrueba(
+                prueba = PruebaSeleccionada.prueba,
+                onGuardado = { navController.popBackStack() },
+                onVolver = { navController.popBackStack() }
+            )
+        }
+    }
+
+    composable(Destinations.FORMULARIO_ORACULO) {
+        LayoutPrincipal(
+            rutaActual = Destinations.FORMULARIO_ORACULO,
+            titulo = "Prueba de oráculo",
+            onNavegar = { navController.irA(it) },
+            onCerrarSesion = { navController.cerrarSesion() }
+        ) {
+            FormularioOraculo(
                 prueba = PruebaSeleccionada.prueba,
                 onGuardado = { navController.popBackStack() },
                 onVolver = { navController.popBackStack() }

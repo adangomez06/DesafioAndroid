@@ -27,19 +27,8 @@ class ResultadoRepo {
             resultados.add(resultado)
 
             // Guardar el usuario con el destino nuevo
-            val humanoActualizado = Usuario(
-                humano.id,
-                humano.nombre,
-                humano.email,
-                humano.contrasena,
-                humano.rol,
-                humano.destino + destinoObtenido,
-                humano.diosProtectorId,
-                humano.atributos,
-                estaVivo = humano.estaVivo,
-                fotoUrl = humano.fotoUrl,
-                fotoPublicId = humano.fotoPublicId
-            )
+            // copy mantiene el resto de campos y solo cambia el destino
+            val humanoActualizado = humano.copy(destino = humano.destino + destinoObtenido)
             usuarios.document(humano.id).set(humanoActualizado)
 
             return humanoActualizado
