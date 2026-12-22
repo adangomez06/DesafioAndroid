@@ -175,3 +175,34 @@ Nota: el usuario confirmó opción B (mínimo para compilar/arrancar) porque en 
 
 ### Problemas y solución
 - Error inicial de compilación: Unresolved reference 'android' / google al compilar desktopApp porque el tipo FirebasePlatform/Application no estaba en el classpath de compilación del módulo desktop. Solución: añadir implementation(libs.gitlive.firebase.firestore) en desktopApp/build.gradle.kts (dependencia ya existente en el catálogo).
+
+## Tarea 15 - Subir imágenes a Cloudinary
+
+### Qué se hizo
+- Se revisó el estado actual: Usuario.kt ya tenía estaVivo, otoUrl y otoPublicId (Paso 1 ya estaba hecho) y ResultadoRepo.registrarResultado ya copiaba esos 3 campos al crear el Usuario actualizado (Paso 2 ya estaba hecho). No se modificaron.
+- Se creó ImagenRepo.kt en Repositories (commonMain) con ImagenSubida(url, publicId) y subirImagen(bytes, nombre): Result<ImagenSubida> que sube la imagen por Ktor (multipart) a Cloudinary (upload_preset + ile), lee secure_url y public_id de la respuesta JSON y devuelve Result. cloudName = "TU_CLOUD_NAME" y preset = "TU_PRESET" (sin claves privadas).
+- Como las dependencias de Ktor no estaban en el proyecto (aunque la tarea indicaba que estaban puestas), y con confirmación del usuario (opción 2), se añadieron las dependencias mínimas de Ktor.
+
+### Dependencias / Gradle
+- gradle/libs.versions.toml: añadida versión ktor = "3.1.3" y librerías ktor-client-core y ktor-client-okhttp (io.ktor).
+- shared/build.gradle.kts: añadido implementation(libs.ktor.client.core) en commonMain, implementation(libs.ktor.client.okhttp) en ndroidMain y bloque jvmMain.dependencies con implementation(libs.ktor.client.okhttp).
+
+### Archivos creados/cambiados
+- Creado: shared/src/commonMain/kotlin/com/cifpvg/desafio2/Repositories/ImagenRepo.kt
+- Cambiado: gradle/libs.versions.toml (versión/librerías Ktor)
+- Cambiado: shared/build.gradle.kts (dependencias Ktor)
+- Cambiado: LOG.md (esta entrada)
+- No tocados (ya cumplían la tarea): shared/src/commonMain/kotlin/com/cifpvg/desafio2/Models/Usuario.kt, shared/src/commonMain/kotlin/com/cifpvg/desafio2/Repositories/ResultadoRepo.kt
+
+### Problemas y solución
+- La tarea indicaba que las librerías ya estaban puestas, pero no existían dependencias de Ktor en el proyecto. Se consultó al usuario y se autorizó añadirlas (opción 2). Se usó Ktor 3.1.3 con engine OkHttp para Android y JVM/Desktop, y parseo manual simple del JSON de respuesta para no añadir más dependencias.
+- No hubo errores de compilación.
+
+### Comandos ejecutados
+- .\gradlew :desktopApp:compileKotlin -> BUILD SUCCESSFUL.
+- `="C:\Users\gabri\AppData\Local\Android\Sdk"; .\gradlew :androidApp:assembleDebug` -> BUILD SUCCESSFUL.
+
+### Comprobaciones
+- Compila Desktop (compileKotlin): sí.
+- Compila Android (assembleDebug): sí.
+- No se ejecutó la app (según indicación de la tarea). No se tocaron otros archivos fuera de los necesarios.

@@ -46,6 +46,7 @@ kotlin {
             implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+            implementation(libs.ktor.client.okhttp)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -60,6 +61,10 @@ kotlin {
             implementation(libs.navigation.compose)
             implementation(libs.gitlive.firebase.firestore)   // CAMBIO 1: antes era api
             implementation(libs.kotlincrypto.sha2)
+            implementation(libs.ktor.client.core)
+        }
+        jvmMain.dependencies {
+            implementation(libs.ktor.client.okhttp)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
