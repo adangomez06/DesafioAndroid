@@ -38,4 +38,27 @@ class AsignacionRepo {
             }
         }
     }
+
+    // Asigna la prueba a cada humano de la lista. Si ya la tenía, no se repite.
+    // Devuelve a cuántos humanos se les ha asignado de verdad.
+    suspend fun asignarPrueba(humanosIds: List<String>, pruebaId: String): Int {
+        val yaAsignados = ArrayList<String>()
+        val docs = coleccion.get().documents
+
+        for (doc in docs) {
+            val asignacion: Asignacion = doc.data()
+            if (asignacion.pruebaId == pruebaId) {
+                yaAsignados.add(asignacion.humanoId)
+            }
+        }
+
+        var nuevas = 0
+        for (humanoId in humanosIds) {
+            if (!yaAsignados.contains(humanoId)) {
+                coleccion.add(Asignacion(humanoId, pruebaId, false))
+                nuevas = nuevas + 1
+            }
+        }
+        return nuevas
+    }
 }
