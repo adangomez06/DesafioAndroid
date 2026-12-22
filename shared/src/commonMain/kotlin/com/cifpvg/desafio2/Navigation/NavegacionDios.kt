@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.cifpvg.desafio2.Components.LayoutPrincipal
+import com.cifpvg.desafio2.Screens.Dios.AsignarPruebas
 import com.cifpvg.desafio2.Screens.Dios.CrearHumano
 import com.cifpvg.desafio2.Screens.Dios.FormularioOraculo
 import com.cifpvg.desafio2.Screens.Dios.FormularioPrueba
@@ -80,6 +81,17 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
             CrearHumano()
+        }
+    }
+
+    composable(Destinations.ASIGNAR_PRUEBAS) {
+        LayoutPrincipal(
+            rutaActual = Destinations.ASIGNAR_PRUEBAS,
+            titulo = "Asignar pruebas",
+            onNavegar = { navController.irA(it) },
+            onCerrarSesion = { navController.cerrarSesion() }
+        ) {
+            AsignarPruebas()
         }
     }
 }

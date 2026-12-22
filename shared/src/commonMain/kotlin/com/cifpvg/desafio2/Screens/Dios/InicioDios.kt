@@ -40,5 +40,12 @@ fun InicioDios(onIr: (String) -> Unit) {
         ) {
             Text("Crear humanos")
         }
+
+        Button(
+            onClick = { onIr(Destinations.ASIGNAR_PRUEBAS) },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Asignar pruebas")
+        }
     }
 }
