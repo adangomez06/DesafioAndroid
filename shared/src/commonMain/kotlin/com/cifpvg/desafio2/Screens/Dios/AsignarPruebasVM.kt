@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,9 +9,15 @@ import com.cifpvg.desafio2.Repositories.AsignacionRepo
 import com.cifpvg.desafio2.Repositories.PruebaRepository
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.elige_al_menos_un_humano
+import desafio2.shared.generated.resources.elige_una_prueba
+import desafio2.shared.generated.resources.los_demas_ya_la_tenian
+import desafio2.shared.generated.resources.prueba_asignada_a_humanos
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
 class AsignarPruebasVM(
     private val repoPruebas: PruebaRepository = PruebaRepository(),
@@ -88,24 +94,24 @@ class AsignarPruebasVM(
 
     fun asignar() {
         val prueba = _pruebaElegida.value
-        if (prueba == null) {
-            _error.value = "Elige una prueba"
-            return
-        }
         val marcados = _seleccionados.value
-        if (marcados.isEmpty()) {
-            _error.value = "Elige al menos un humano"
-            return
-        }
-
         viewModelScope.launch {
+            if (prueba == null) {
+                _error.value = getString(Res.string.elige_una_prueba)
+                return@launch
+            }
+            if (marcados.isEmpty()) {
+                _error.value = getString(Res.string.elige_al_menos_un_humano)
+                return@launch
+            }
+
             _isLoading.value = true
             _error.value = null
             try {
                 val nuevas = repoAsignaciones.asignarPrueba(marcados.toList(), prueba.id)
-                var texto = "Prueba asignada a $nuevas humanos"
+                var texto = getString(Res.string.prueba_asignada_a_humanos, nuevas)
                 if (nuevas < marcados.size) {
-                    texto = texto + ". Los demás ya la tenían"
+                    texto = texto + ". " + getString(Res.string.los_demas_ya_la_tenian)
                 }
                 _mensaje.value = texto
                 _seleccionados.value = emptySet()

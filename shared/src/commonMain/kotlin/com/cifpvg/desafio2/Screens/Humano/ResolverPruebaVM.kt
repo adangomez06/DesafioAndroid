@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Humano
+﻿package com.cifpvg.desafio2.Screens.Humano
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,7 +16,13 @@ import com.cifpvg.desafio2.Repositories.ConfiguracionRepository
 import com.cifpvg.desafio2.Repositories.ResultadoRepo
 import com.cifpvg.desafio2.Session.PruebaSeleccionada
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.elige_una_opcion
+import desafio2.shared.generated.resources.elige_una_valoracion
+import desafio2.shared.generated.resources.escribe_una_respuesta
+import desafio2.shared.generated.resources.no_se_ha_podido_guardar_resultado
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
 class ResolverPruebaVM : ViewModel() {
     private val repoResultados = ResultadoRepo()
@@ -39,51 +45,52 @@ class ResolverPruebaVM : ViewModel() {
 
     fun resolver() {
         val humano = SessionManager.usuario
-        if (humano == null || prueba == null) {
-            return
-        }
-
-        if (prueba.subtipo == "libre" && respuesta == "") {
-            error = "Escribe una respuesta"
-            return
-        }
-        if (prueba.subtipo == "valoracion" && valoracion == 0) {
-            error = "Elige una valoración"
-            return
-        }
-        if (prueba.subtipo == "eleccion" && opcion == -1) {
-            error = "Elige una opción"
+        val pruebaActual = prueba
+        if (humano == null || pruebaActual == null) {
             return
         }
 
         viewModelScope.launch {
+            if (pruebaActual.subtipo == "libre" && respuesta == "") {
+                error = getString(Res.string.escribe_una_respuesta)
+                return@launch
+            }
+            if (pruebaActual.subtipo == "valoracion" && valoracion == 0) {
+                error = getString(Res.string.elige_una_valoracion)
+                return@launch
+            }
+            if (pruebaActual.subtipo == "eleccion" && opcion == -1) {
+                error = getString(Res.string.elige_una_opcion)
+                return@launch
+            }
+
             cargando = true
             error = null
 
             try {
-                val valorHumano = obtenerValorAtributo(humano.atributos, prueba.atributoObjetivo)
+                val valorHumano = obtenerValorAtributo(humano.atributos, pruebaActual.atributoObjetivo)
                 var aprobada = false
 
-                if (prueba.tipo == "puntual") {
-                    aprobada = superarPruebaPuntual(valorHumano, prueba.dificultad)
+                if (pruebaActual.tipo == "puntual") {
+                    aprobada = superarPruebaPuntual(valorHumano, pruebaActual.dificultad)
                 }
-                if (prueba.subtipo == "libre") {
+                if (pruebaActual.subtipo == "libre") {
                     val config = repoConfig.getConfiguracion("general").getOrThrow()
-                    aprobada = superarOraculoLibre(respuesta, prueba.palabrasClave, config.porcentajePalabrasClave)
+                    aprobada = superarOraculoLibre(respuesta, pruebaActual.palabrasClave, config.porcentajePalabrasClave)
                 }
-                if (prueba.subtipo == "valoracion") {
+                if (pruebaActual.subtipo == "valoracion") {
                     aprobada = superarOraculoValoracion(valoracion, valorHumano)
                 }
-                if (prueba.subtipo == "eleccion") {
-                    aprobada = superarOraculoEleccion(valorHumano, prueba.valores[opcion])
+                if (pruebaActual.subtipo == "eleccion") {
+                    aprobada = superarOraculoEleccion(valorHumano, pruebaActual.valores[opcion])
                 }
 
                 // La marcamos como resuelta antes de guardar para que no se pueda repetir
-                repoAsig.marcarResuelta(humano.id, prueba.id)
+                repoAsig.marcarResuelta(humano.id, pruebaActual.id)
 
-                val humanoNuevo = repoResultados.registrarResultado(humano, prueba, aprobada)
+                val humanoNuevo = repoResultados.registrarResultado(humano, pruebaActual, aprobada)
                 if (humanoNuevo == null) {
-                    error = "No se ha podido guardar el resultado"
+                    error = getString(Res.string.no_se_ha_podido_guardar_resultado)
                 } else {
                     SessionManager.iniciar(humanoNuevo)
                     destinoObtenido = humanoNuevo.destino - humano.destino

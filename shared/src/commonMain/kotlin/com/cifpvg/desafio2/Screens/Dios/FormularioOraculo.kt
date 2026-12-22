@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,18 +32,36 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.BotonCarga
 import com.cifpvg.desafio2.Components.TextoError
 import com.cifpvg.desafio2.Models.Prueba
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.atributo
+import desafio2.shared.generated.resources.cancelar
+import desafio2.shared.generated.resources.destino_gana_superarla
+import desafio2.shared.generated.resources.destino_pierde_fallarla
+import desafio2.shared.generated.resources.eleccion
+import desafio2.shared.generated.resources.guardar
+import desafio2.shared.generated.resources.opcion_1
+import desafio2.shared.generated.resources.opcion_2
+import desafio2.shared.generated.resources.palabras_clave_comas
+import desafio2.shared.generated.resources.pregunta
+import desafio2.shared.generated.resources.respuesta_libre
+import desafio2.shared.generated.resources.titulo
+import desafio2.shared.generated.resources.valor_atributo_opcion_1
+import desafio2.shared.generated.resources.valor_atributo_opcion_2
+import desafio2.shared.generated.resources.valoracion_1_5
+import org.jetbrains.compose.resources.stringResource
 
 private val atributos = listOf("sabiduria", "nobleza", "virtud", "maldad", "audacia")
 private val subtipos = listOf("libre", "valoracion", "eleccion")
 
+@Composable
 private fun nombreSubtipo(subtipo: String): String {
     if (subtipo == "libre") {
-        return "Respuesta libre"
+        return stringResource(Res.string.respuesta_libre)
     }
     if (subtipo == "valoracion") {
-        return "Valoración (1 a 5)"
+        return stringResource(Res.string.valoracion_1_5)
     }
-    return "Elección"
+    return stringResource(Res.string.eleccion)
 }
 
 // prueba es null si se crea una nueva, y la prueba elegida si se edita
@@ -57,7 +75,7 @@ fun FormularioOraculo(
     var subtipo by rememberSaveable { mutableStateOf(prueba?.subtipo ?: "libre") }
     var titulo by rememberSaveable { mutableStateOf(prueba?.titulo ?: "") }
     var descripcion by rememberSaveable { mutableStateOf(prueba?.descripcion ?: "") }
-    var atributo by rememberSaveable { mutableStateOf(prueba?.atributoObjetivo ?: atributos[0]) }
+    var atributoSeleccionado by rememberSaveable { mutableStateOf(prueba?.atributoObjetivo ?: atributos[0]) }
     var palabrasClave by rememberSaveable { mutableStateOf(prueba?.palabrasClave?.joinToString(", ") ?: "") }
     var opcion1 by rememberSaveable { mutableStateOf(prueba?.opciones?.getOrNull(0) ?: "") }
     var valor1 by rememberSaveable { mutableStateOf(prueba?.valores?.getOrNull(0)?.toString() ?: "") }
@@ -82,7 +100,7 @@ fun FormularioOraculo(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Tipo de pregunta del oráculo
+        // Tipo de pregunta del orǭculo
         for (opcion in subtipos) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
@@ -93,11 +111,11 @@ fun FormularioOraculo(
             }
         }
 
-        Campo(titulo, "Título") { titulo = it; viewModel.limpiarError() }
-        Campo(descripcion, "Pregunta") { descripcion = it; viewModel.limpiarError() }
+        Campo(titulo, stringResource(Res.string.titulo)) { titulo = it; viewModel.limpiarError() }
+        Campo(descripcion, stringResource(Res.string.pregunta)) { descripcion = it; viewModel.limpiarError() }
 
         if (subtipo == "libre") {
-            Campo(palabrasClave, "Palabras clave (separadas por comas)") {
+            Campo(palabrasClave, stringResource(Res.string.palabras_clave_comas)) {
                 palabrasClave = it
                 viewModel.limpiarError()
             }
@@ -107,14 +125,14 @@ fun FormularioOraculo(
         if (subtipo != "libre") {
             Box {
                 Button(onClick = { menuAbierto = true }) {
-                    Text("Atributo: $atributo")
+                    Text(stringResource(Res.string.atributo, atributoSeleccionado))
                 }
                 DropdownMenu(expanded = menuAbierto, onDismissRequest = { menuAbierto = false }) {
                     for (opcion in atributos) {
                         DropdownMenuItem(
                             text = { Text(opcion) },
                             onClick = {
-                                atributo = opcion
+                                atributoSeleccionado = opcion
                                 menuAbierto = false
                             }
                         )
@@ -124,42 +142,42 @@ fun FormularioOraculo(
         }
 
         if (subtipo == "eleccion") {
-            Campo(opcion1, "Opción 1") { opcion1 = it; viewModel.limpiarError() }
-            Campo(valor1, "Valor del atributo de la opción 1 (1 a 5)", true) {
+            Campo(opcion1, stringResource(Res.string.opcion_1)) { opcion1 = it; viewModel.limpiarError() }
+            Campo(valor1, stringResource(Res.string.valor_atributo_opcion_1), true) {
                 valor1 = it
                 viewModel.limpiarError()
             }
-            Campo(opcion2, "Opción 2") { opcion2 = it; viewModel.limpiarError() }
-            Campo(valor2, "Valor del atributo de la opción 2 (1 a 5)", true) {
+            Campo(opcion2, stringResource(Res.string.opcion_2)) { opcion2 = it; viewModel.limpiarError() }
+            Campo(valor2, stringResource(Res.string.valor_atributo_opcion_2), true) {
                 valor2 = it
                 viewModel.limpiarError()
             }
         }
 
-        Campo(destinoAcierto, "Destino que se gana al superarla", true) {
+        Campo(destinoAcierto, stringResource(Res.string.destino_gana_superarla), true) {
             destinoAcierto = it
             viewModel.limpiarError()
         }
-        Campo(destinoFallo, "Destino que se pierde al fallarla", true) {
+        Campo(destinoFallo, stringResource(Res.string.destino_pierde_fallarla), true) {
             destinoFallo = it
             viewModel.limpiarError()
         }
 
         TextoError(error)
         BotonCarga(
-            texto = "Guardar",
+            texto = stringResource(Res.string.guardar),
             cargando = isLoading,
             onClick = {
                 viewModel.guardar(
                     prueba,
                     DatosOraculo(
-                        subtipo, titulo, descripcion, atributo, palabrasClave,
+                        subtipo, titulo, descripcion, atributoSeleccionado, palabrasClave,
                         opcion1, valor1, opcion2, valor2, destinoAcierto, destinoFallo
                     )
                 )
             }
         )
-        TextButton(onClick = onVolver) { Text("Cancelar") }
+        TextButton(onClick = onVolver) { Text(stringResource(Res.string.cancelar)) }
     }
 }
 

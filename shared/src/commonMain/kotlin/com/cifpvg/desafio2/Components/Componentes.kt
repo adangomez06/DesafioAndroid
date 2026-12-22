@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Components
+﻿package com.cifpvg.desafio2.Components
 
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +14,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.aceptar
+import desafio2.shared.generated.resources.error_generico
+import desafio2.shared.generated.resources.sin_conexion
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TextoError(mensaje: String?) {
@@ -53,16 +59,16 @@ fun DialogoInfo(titulo: String, mensaje: String, onCerrar: () -> Unit) {
         onDismissRequest = onCerrar,
         title = { Text(titulo) },
         text = { Text(mensaje) },
-        confirmButton = { TextButton(onClick = onCerrar) { Text("Aceptar") } }
+        confirmButton = { TextButton(onClick = onCerrar) { Text(stringResource(Res.string.aceptar)) } }
     )
 }
 
-fun mensajeDeError(e: Throwable): String {
+suspend fun mensajeDeError(e: Throwable): String {
     val mensaje = e.message ?: ""
     if (mensaje.contains("unavailable", ignoreCase = true) ||
         mensaje.contains("offline", ignoreCase = true)
     ) {
-        return "Sin conexión a internet"
+        return getString(Res.string.sin_conexion)
     }
-    return "Ha ocurrido un error, inténtalo de nuevo"
+    return getString(Res.string.error_generico)
 }

@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +29,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.BotonCarga
 import com.cifpvg.desafio2.Components.TextoError
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.asignar
+import desafio2.shared.generated.resources.asignar_pruebas
+import desafio2.shared.generated.resources.elige_una
+import desafio2.shared.generated.resources.humanos
+import desafio2.shared.generated.resources.ninguno
+import desafio2.shared.generated.resources.no_tienes_humanos_bajo_tu_proteccion
+import desafio2.shared.generated.resources.prueba_elegida
+import desafio2.shared.generated.resources.todavia_no_has_creado_ninguna_prueba
+import desafio2.shared.generated.resources.todos
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AsignarPruebas(
@@ -40,7 +51,7 @@ fun AsignarPruebas(
     val error by viewModel.error.collectAsState()
     val mensaje by viewModel.mensaje.collectAsState()
     val pruebas by viewModel.pruebas.collectAsState()
-    val humanos by viewModel.humanos.collectAsState()
+    val humanosLista by viewModel.humanos.collectAsState()
     val pruebaElegida by viewModel.pruebaElegida.collectAsState()
     val seleccionados by viewModel.seleccionados.collectAsState()
 
@@ -52,15 +63,15 @@ fun AsignarPruebas(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Asignar pruebas", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(Res.string.asignar_pruebas), style = MaterialTheme.typography.headlineMedium)
 
         if (pruebas.isEmpty()) {
-            Text("Todavía no has creado ninguna prueba")
+            Text(stringResource(Res.string.todavia_no_has_creado_ninguna_prueba))
         } else {
-            // Menú desplegable con las pruebas del dios
+            // Menǧ desplegable con las pruebas del dios
             Box {
                 Button(onClick = { menuAbierto = true }) {
-                    Text("Prueba: ${pruebaElegida?.titulo ?: "elige una"}")
+                    Text(stringResource(Res.string.prueba_elegida, pruebaElegida?.titulo ?: stringResource(Res.string.elige_una)))
                 }
                 DropdownMenu(expanded = menuAbierto, onDismissRequest = { menuAbierto = false }) {
                     for (prueba in pruebas) {
@@ -77,20 +88,20 @@ fun AsignarPruebas(
         }
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Humanos", style = MaterialTheme.typography.titleMedium)
-            TextButton(onClick = { viewModel.marcarTodos() }) { Text("Todos") }
-            TextButton(onClick = { viewModel.quitarTodos() }) { Text("Ninguno") }
+            Text(stringResource(Res.string.humanos), style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = { viewModel.marcarTodos() }) { Text(stringResource(Res.string.todos)) }
+            TextButton(onClick = { viewModel.quitarTodos() }) { Text(stringResource(Res.string.ninguno)) }
         }
 
-        if (isLoading && humanos.isEmpty()) {
+        if (isLoading && humanosLista.isEmpty()) {
             CircularProgressIndicator()
         }
 
         LazyColumn(modifier = Modifier.weight(1f)) {
-            if (!isLoading && humanos.isEmpty()) {
-                item { Text("No tienes humanos bajo tu protección") }
+            if (!isLoading && humanosLista.isEmpty()) {
+                item { Text(stringResource(Res.string.no_tienes_humanos_bajo_tu_proteccion)) }
             }
-            items(humanos) { humano ->
+            items(humanosLista) { humano ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(
                         checked = seleccionados.contains(humano.id),
@@ -106,7 +117,7 @@ fun AsignarPruebas(
             Text(mensaje ?: "", color = MaterialTheme.colorScheme.primary)
         }
         BotonCarga(
-            texto = "Asignar",
+            texto = stringResource(Res.string.asignar),
             cargando = isLoading,
             onClick = { viewModel.asignar() }
         )

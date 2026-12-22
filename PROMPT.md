@@ -1,1 +1,1 @@
-Haz la tarea que pone en INSTRUCTIONS-15.md, siguiendo AGENTS.md y SKILL.md. Antes de tocar nada dime qué archivos vas a crear o cambiar y espera a que te diga que sí. Cuando acabes dime qué has cambiado, qué has comprobado y apúntalo en LOG.md.
+Haz la tarea que pone en INSTRUCTIONS-48.md, siguiendo AGENTS.md y SKILL.md. Antes de tocar nada dime qué archivos vas a crear o cambiar y espera a que te diga que sí. Cuando acabes dime qué has cambiado, qué has comprobado y apúntalo en LOG.md.

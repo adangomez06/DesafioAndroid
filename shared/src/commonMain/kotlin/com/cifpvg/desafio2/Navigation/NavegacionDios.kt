@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Navigation
+﻿package com.cifpvg.desafio2.Navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -10,15 +10,22 @@ import com.cifpvg.desafio2.Screens.Dios.FormularioOraculo
 import com.cifpvg.desafio2.Screens.Dios.FormularioPrueba
 import com.cifpvg.desafio2.Screens.Dios.PruebasDios
 import com.cifpvg.desafio2.Session.PruebaSeleccionada
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.asignar_pruebas
+import desafio2.shared.generated.resources.crear_humanos
+import desafio2.shared.generated.resources.mis_pruebas
+import desafio2.shared.generated.resources.prueba_de_oraculo
+import desafio2.shared.generated.resources.prueba_puntual
+import org.jetbrains.compose.resources.stringResource
 
-// Aquí van las pantallas del dios. Cada una es un composable con su ruta.
-// Para añadir una nueva, copia una de las de abajo.
+// Aqu�� van las pantallas del dios. Cada una es un composable con su ruta.
+// Para a��adir una nueva, copia una de las de abajo.
 fun NavGraphBuilder.rutasDios(navController: NavHostController) {
 
     composable(Destinations.PRUEBAS_DIOS) {
         LayoutPrincipal(
             rutaActual = Destinations.PRUEBAS_DIOS,
-            titulo = "Mis pruebas",
+            titulo = stringResource(Res.string.mis_pruebas),
             onNavegar = { navController.irA(it) },
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
@@ -46,7 +53,7 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
     composable(Destinations.FORMULARIO_PRUEBA) {
         LayoutPrincipal(
             rutaActual = Destinations.FORMULARIO_PRUEBA,
-            titulo = "Prueba puntual",
+            titulo = stringResource(Res.string.prueba_puntual),
             onNavegar = { navController.irA(it) },
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
@@ -61,7 +68,7 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
     composable(Destinations.FORMULARIO_ORACULO) {
         LayoutPrincipal(
             rutaActual = Destinations.FORMULARIO_ORACULO,
-            titulo = "Prueba de oráculo",
+            titulo = stringResource(Res.string.prueba_de_oraculo),
             onNavegar = { navController.irA(it) },
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
@@ -76,7 +83,7 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
     composable(Destinations.CREAR_HUMANO) {
         LayoutPrincipal(
             rutaActual = Destinations.CREAR_HUMANO,
-            titulo = "Crear humanos",
+            titulo = stringResource(Res.string.crear_humanos),
             onNavegar = { navController.irA(it) },
             onCerrarSesion = { navController.cerrarSesion() }
         ) {
@@ -87,7 +94,7 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
     composable(Destinations.ASIGNAR_PRUEBAS) {
         LayoutPrincipal(
             rutaActual = Destinations.ASIGNAR_PRUEBAS,
-            titulo = "Asignar pruebas",
+            titulo = stringResource(Res.string.asignar_pruebas),
             onNavegar = { navController.irA(it) },
             onCerrarSesion = { navController.cerrarSesion() }
         ) {

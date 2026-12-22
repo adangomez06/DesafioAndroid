@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +29,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.BotonCarga
 import com.cifpvg.desafio2.Components.TextoError
 import com.cifpvg.desafio2.Models.Prueba
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.atributo
+import desafio2.shared.generated.resources.cancelar
+import desafio2.shared.generated.resources.descripcion
+import desafio2.shared.generated.resources.destino_gana_superarla
+import desafio2.shared.generated.resources.destino_pierde_fallarla
+import desafio2.shared.generated.resources.dificultad_1_100
+import desafio2.shared.generated.resources.guardar
+import desafio2.shared.generated.resources.titulo
+import org.jetbrains.compose.resources.stringResource
 
 private val atributos = listOf("sabiduria", "nobleza", "virtud", "maldad", "audacia")
 
@@ -42,7 +52,7 @@ fun FormularioPrueba(
 ) {
     var titulo by rememberSaveable { mutableStateOf(prueba?.titulo ?: "") }
     var descripcion by rememberSaveable { mutableStateOf(prueba?.descripcion ?: "") }
-    var atributo by rememberSaveable { mutableStateOf(prueba?.atributoObjetivo ?: atributos[0]) }
+    var atributoSeleccionado by rememberSaveable { mutableStateOf(prueba?.atributoObjetivo ?: atributos[0]) }
     var dificultad by rememberSaveable { mutableStateOf((prueba?.dificultad ?: 50).toString()) }
     var destinoAcierto by rememberSaveable { mutableStateOf((prueba?.destinoAcierto ?: 10).toString()) }
     var destinoFallo by rememberSaveable { mutableStateOf((-(prueba?.destinoFallo ?: -10)).toString()) }
@@ -66,28 +76,28 @@ fun FormularioPrueba(
         TextField(
             value = titulo,
             onValueChange = { titulo = it; viewModel.limpiarError() },
-            label = { Text("Título") },
+            label = { Text(stringResource(Res.string.titulo)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
         TextField(
             value = descripcion,
             onValueChange = { descripcion = it; viewModel.limpiarError() },
-            label = { Text("Descripción") },
+            label = { Text(stringResource(Res.string.descripcion)) },
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Menú desplegable con el atributo que se pone a prueba
+        // Menǧ desplegable con el atributo que se pone a prueba
         Box {
             Button(onClick = { menuAbierto = true }) {
-                Text("Atributo: $atributo")
+                Text(stringResource(Res.string.atributo, atributoSeleccionado))
             }
             DropdownMenu(expanded = menuAbierto, onDismissRequest = { menuAbierto = false }) {
                 for (opcion in atributos) {
                     DropdownMenuItem(
                         text = { Text(opcion) },
                         onClick = {
-                            atributo = opcion
+                            atributoSeleccionado = opcion
                             menuAbierto = false
                         }
                     )
@@ -98,7 +108,7 @@ fun FormularioPrueba(
         TextField(
             value = dificultad,
             onValueChange = { dificultad = it; viewModel.limpiarError() },
-            label = { Text("Dificultad (1 a 100)") },
+            label = { Text(stringResource(Res.string.dificultad_1_100)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
@@ -106,7 +116,7 @@ fun FormularioPrueba(
         TextField(
             value = destinoAcierto,
             onValueChange = { destinoAcierto = it; viewModel.limpiarError() },
-            label = { Text("Destino que se gana al superarla") },
+            label = { Text(stringResource(Res.string.destino_gana_superarla)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
@@ -114,7 +124,7 @@ fun FormularioPrueba(
         TextField(
             value = destinoFallo,
             onValueChange = { destinoFallo = it; viewModel.limpiarError() },
-            label = { Text("Destino que se pierde al fallarla") },
+            label = { Text(stringResource(Res.string.destino_pierde_fallarla)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
@@ -122,15 +132,15 @@ fun FormularioPrueba(
 
         TextoError(error)
         BotonCarga(
-            texto = "Guardar",
+            texto = stringResource(Res.string.guardar),
             cargando = isLoading,
             onClick = {
                 viewModel.guardar(
-                    prueba, titulo, descripcion, atributo,
+                    prueba, titulo, descripcion, atributoSeleccionado,
                     dificultad, destinoAcierto, destinoFallo
                 )
             }
         )
-        TextButton(onClick = onVolver) { Text("Cancelar") }
+        TextButton(onClick = onVolver) { Text(stringResource(Res.string.cancelar)) }
     }
 }
