@@ -35,7 +35,10 @@ class ResultadoRepo {
                 humano.rol,
                 humano.destino + destinoObtenido,
                 humano.diosProtectorId,
-                humano.atributos
+                humano.atributos,
+                estaVivo = humano.estaVivo,
+                fotoUrl = humano.fotoUrl,
+                fotoPublicId = humano.fotoPublicId
             )
             usuarios.document(humano.id).set(humanoActualizado)
 

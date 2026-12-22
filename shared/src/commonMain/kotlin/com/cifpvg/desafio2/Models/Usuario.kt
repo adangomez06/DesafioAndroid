@@ -11,5 +11,8 @@ data class Usuario(
     val rol: String = "", // humano/dios
     val destino: Int = 0,
     val diosProtectorId: String = "",
-    val atributos: Atributos = Atributos()
+    val atributos: Atributos = Atributos(),
+    val estaVivo: Boolean = true,
+    val fotoUrl: String = "",
+    val fotoPublicId: String = ""
 )

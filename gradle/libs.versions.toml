@@ -22,6 +22,7 @@ firebase-bom = "33.2.0"
 navigation-compose = "2.9.1"
 materialIcons = "1.7.3"
 kotlincrypto = "0.8.0"
+ktor = "3.6.1"
 
 [libraries]
 androidx-lifecycle-viewmodelCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
@@ -42,6 +43,8 @@ gitlive-firebase-firestore = { module = "dev.gitlive:firebase-firestore", versio
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom" }
 navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation-compose" }
 kotlincrypto-sha2 = { module = "org.kotlincrypto.hash:sha2", version.ref = "kotlincrypto" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
