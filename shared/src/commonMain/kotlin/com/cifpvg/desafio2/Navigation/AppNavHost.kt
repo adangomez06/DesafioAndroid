@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.cifpvg.desafio2.Components.LayoutPrincipal
+import com.cifpvg.desafio2.Screens.Humano.CaracteristicasHumano
 import com.cifpvg.desafio2.Screens.Login.LoginScreen
 import com.cifpvg.desafio2.Screens.Perfil.PerfilScreen
 import com.cifpvg.desafio2.Screens.Registro.RegistroScreen
@@ -59,7 +60,10 @@ fun AppNavHost() {
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
-                InicioHumano(onVerPruebas = { navController.navigate(Destinations.PRUEBAS) })
+                InicioHumano(
+                    onVerPruebas = { navController.navigate(Destinations.PRUEBAS) },
+                    onVerCaracteristicas = { navController.navigate(Destinations.CARACTERISTICAS) }
+                )
             }
         }
 
@@ -117,6 +121,17 @@ fun AppNavHost() {
                         }
                     }
                 )
+            }
+        }
+
+        composable(Destinations.CARACTERISTICAS) {
+            LayoutPrincipal(
+                rutaActual = Destinations.CARACTERISTICAS,
+                titulo = "Mis características",
+                onNavegar = { navController.irA(it) },
+                onCerrarSesion = { navController.cerrarSesion() }
+            ) {
+                CaracteristicasHumano()
             }
         }
     }
