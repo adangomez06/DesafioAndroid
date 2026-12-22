@@ -2,6 +2,7 @@ package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,7 +25,8 @@ import com.cifpvg.desafio2.Models.Prueba
 
 @Composable
 fun PruebasDios(
-    onNueva: () -> Unit,
+    onNuevaPuntual: () -> Unit,
+    onNuevaOraculo: () -> Unit,
     onEditar: (Prueba) -> Unit,
     viewModel: PruebasDiosVM = viewModel { PruebasDiosVM() }
 ) {
@@ -38,8 +40,13 @@ fun PruebasDios(
     }
 
     Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
-        Button(onClick = onNueva, modifier = Modifier.fillMaxWidth()) {
-            Text("Nueva prueba")
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = onNuevaPuntual, modifier = Modifier.weight(1f)) {
+                Text("Nueva puntual")
+            }
+            Button(onClick = onNuevaOraculo, modifier = Modifier.weight(1f)) {
+                Text("Nueva de oráculo")
+            }
         }
 
         TextoError(error)
@@ -68,7 +75,11 @@ private fun TarjetaPruebaDios(prueba: Prueba, onClick: () -> Unit) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(prueba.titulo, style = MaterialTheme.typography.titleMedium)
             Text(prueba.descripcion)
-            Text("${prueba.tipo} · ${prueba.atributoObjetivo} · dificultad ${prueba.dificultad}%")
+            var detalle = "${prueba.tipo} · ${prueba.atributoObjetivo} · dificultad ${prueba.dificultad}%"
+            if (prueba.tipo == "oraculo") {
+                detalle = "${prueba.tipo} · ${prueba.subtipo}"
+            }
+            Text(detalle)
         }
     }
 }
