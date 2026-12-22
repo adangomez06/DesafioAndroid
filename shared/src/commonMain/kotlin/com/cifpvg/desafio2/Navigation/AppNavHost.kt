@@ -18,6 +18,7 @@ import desafio2.shared.generated.resources.home_humano
 import desafio2.shared.generated.resources.inicio
 import desafio2.shared.generated.resources.perfil
 import org.jetbrains.compose.resources.stringResource
+import com.cifpvg.desafio2.Screens.Dios.InicioDios
 import com.cifpvg.desafio2.Screens.Humano.InicioHumano
 import com.cifpvg.desafio2.Screens.Humano.PruebasHumano
 import com.cifpvg.desafio2.Screens.Humano.ResolverPrueba
@@ -73,9 +74,11 @@ fun AppNavHost() {
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
-                Text(stringResource(Res.string.home_dios, SessionManager.usuario?.nombre ?: ""))
+                InicioDios(onIr = { navController.navigate(it) })
             }
         }
+
+        rutasDios(navController)
 
         composable(Destinations.PERFIL) {
             LayoutPrincipal(
@@ -134,7 +137,7 @@ fun AppNavHost() {
     }
 }
 
-private fun NavHostController.irA(ruta: String) {
+internal fun NavHostController.irA(ruta: String) {
     val inicio = if (SessionManager.esDios) Destinations.HOME_DIOS else Destinations.HOME
     navigate(ruta) {
         popUpTo(inicio)
@@ -142,7 +145,7 @@ private fun NavHostController.irA(ruta: String) {
     }
 }
 
-private fun NavHostController.cerrarSesion() {
+internal fun NavHostController.cerrarSesion() {
     SessionManager.cerrar()
     navigate(Destinations.LOGIN) {
         popUpTo(0) { inclusive = true }
