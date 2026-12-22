@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,9 +8,15 @@ import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
 import com.cifpvg.desafio2.Seguridad.cifrar
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.contrasena_minimo_6
+import desafio2.shared.generated.resources.correo_no_valido
+import desafio2.shared.generated.resources.todos_los_campos_obligatorios
+import desafio2.shared.generated.resources.ya_existe_usuario_correo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
 class CrearHumanoVM(
     private val repository: UsuarioRepository = UsuarioRepository()
@@ -36,28 +42,28 @@ class CrearHumanoVM(
         return nombres.random()
     }
 
-    private fun validar(nombre: String, email: String, contrasena: String): String? {
+    private suspend fun validar(nombre: String, email: String, contrasena: String): String? {
         if (nombre.isBlank() || email.isBlank() || contrasena.isBlank()) {
-            return "Todos los campos son obligatorios"
+            return getString(Res.string.todos_los_campos_obligatorios)
         }
         if (!email.trim().matches(Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"))) {
-            return "El correo no es válido"
+            return getString(Res.string.correo_no_valido)
         }
         if (contrasena.length < 6) {
-            return "La contraseña debe tener al menos 6 caracteres"
+            return getString(Res.string.contrasena_minimo_6)
         }
         return null
     }
 
     fun crear(nombre: String, email: String, contrasena: String) {
-        validar(nombre, email, contrasena)?.let { _error.value = it; return }
         val dios = SessionManager.usuario ?: return
         viewModelScope.launch {
+            validar(nombre, email, contrasena)?.let { _error.value = it; return@launch }
             _isLoading.value = true
             _error.value = null
             repository.getUsuarioPorEmail(email.trim())
                 .onSuccess { existente ->
-                    if (existente != null) _error.value = "Ya existe un usuario con ese correo"
+                    if (existente != null) _error.value = getString(Res.string.ya_existe_usuario_correo)
                     else guardarHumano(dios.id, nombre, email, contrasena)
                 }
                 .onFailure { _error.value = mensajeDeError(it) }
@@ -65,7 +71,7 @@ class CrearHumanoVM(
         }
     }
 
-    // El humano queda bajo la protección del dios que lo crea, y ya está verificado
+    // El humano queda bajo la protecci��n del dios que lo crea, y ya estǭ verificado
     private suspend fun guardarHumano(diosId: String, nombre: String, email: String, contrasena: String) {
         val humano = Usuario(
             nombre = nombre.trim(),

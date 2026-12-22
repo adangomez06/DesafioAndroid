@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Humano
+﻿package com.cifpvg.desafio2.Screens.Humano
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +17,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.TextoError
 import com.cifpvg.desafio2.Models.Prueba
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.no_tienes_pruebas_pendientes
+import desafio2.shared.generated.resources.pendientes
+import desafio2.shared.generated.resources.resueltas
+import desafio2.shared.generated.resources.todavia_no_has_resuelto_ninguna_prueba
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun PruebasHumano(
@@ -25,8 +31,8 @@ fun PruebasHumano(
 ) {
     val cargando = vm.cargando
     val error = vm.error
-    val pendientes = vm.pendientes
-    val resueltas = vm.resueltas
+    val pendientesLista = vm.pendientes
+    val resueltasLista = vm.resueltas
 
     if (cargando) {
         Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
@@ -45,31 +51,31 @@ fun PruebasHumano(
 
         item {
             Text(
-                text = "Pendientes",
+                text = stringResource(Res.string.pendientes),
                 style = MaterialTheme.typography.titleLarge
             )
         }
-        if (pendientes.isEmpty()) {
+        if (pendientesLista.isEmpty()) {
             item {
-                Text("No tienes pruebas pendientes")
+                Text(stringResource(Res.string.no_tienes_pruebas_pendientes))
             }
         }
-        items(pendientes) { prueba ->
+        items(pendientesLista) { prueba ->
             TarjetaPrueba(prueba)
         }
 
         item {
             Text(
-                text = "Resueltas",
+                text = stringResource(Res.string.resueltas),
                 style = MaterialTheme.typography.titleLarge
             )
         }
-        if (resueltas.isEmpty()) {
+        if (resueltasLista.isEmpty()) {
             item {
-                Text("Todavía no has resuelto ninguna prueba")
+                Text(stringResource(Res.string.todavia_no_has_resuelto_ninguna_prueba))
             }
         }
-        items(resueltas) { prueba ->
+        items(resueltasLista) { prueba ->
             TarjetaPrueba(prueba)
         }
     }

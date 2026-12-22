@@ -24,6 +24,9 @@ import com.cifpvg.desafio2.Screens.Humano.PruebasHumano
 import com.cifpvg.desafio2.Screens.Humano.ResolverPrueba
 import com.cifpvg.desafio2.Session.PruebaSeleccionada
 import com.cifpvg.desafio2.Screens.Humano.Fallecido
+import desafio2.shared.generated.resources.mis_caracteristicas
+import desafio2.shared.generated.resources.mis_pruebas
+import desafio2.shared.generated.resources.resolver_prueba
 
 @Composable
 fun AppNavHost() {
@@ -95,7 +98,7 @@ fun AppNavHost() {
         composable(Destinations.PRUEBAS) {
             LayoutPrincipal(
                 rutaActual = Destinations.PRUEBAS,
-                titulo = "Mis pruebas",
+                titulo = stringResource(Res.string.mis_pruebas),
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
@@ -111,7 +114,7 @@ fun AppNavHost() {
         composable(Destinations.RESOLVER) {
             LayoutPrincipal(
                 rutaActual = Destinations.RESOLVER,
-                titulo = "Resolver prueba",
+                titulo = stringResource(Res.string.resolver_prueba),
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {
@@ -128,7 +131,7 @@ fun AppNavHost() {
         composable(Destinations.CARACTERISTICAS) {
             LayoutPrincipal(
                 rutaActual = Destinations.CARACTERISTICAS,
-                titulo = "Mis características",
+                titulo = stringResource(Res.string.mis_caracteristicas),
                 onNavegar = { navController.irA(it) },
                 onCerrarSesion = { navController.cerrarSesion() }
             ) {

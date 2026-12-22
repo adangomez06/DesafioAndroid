@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Login
+﻿package com.cifpvg.desafio2.Screens.Login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,9 +7,12 @@ import com.cifpvg.desafio2.Models.Usuario
 import com.cifpvg.desafio2.Repositories.UsuarioRepository
 import com.cifpvg.desafio2.Seguridad.cifrar
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.correo_o_contrasena_incorrectos
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
 class LoginViewModel(
     private val repository: UsuarioRepository = UsuarioRepository()
@@ -32,7 +35,7 @@ class LoginViewModel(
             repository.getUsuarioPorEmail(email)
                 .onSuccess { usuario ->
                     if (usuario == null || usuario.contrasena != cifrar(contrasena, email)) { // cifra y compara con el hash
-                        _error.value = "Correo o contraseña incorrectos"
+                        _error.value = getString(Res.string.correo_o_contrasena_incorrectos)
                     } else {
                         SessionManager.iniciar(usuario)
                         _usuarioLogueado.value = usuario

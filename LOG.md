@@ -206,3 +206,54 @@ Nota: el usuario confirmó opción B (mínimo para compilar/arrancar) porque en 
 - Compila Desktop (compileKotlin): sí.
 - Compila Android (assembleDebug): sí.
 - No se ejecutó la app (según indicación de la tarea). No se tocaron otros archivos fuera de los necesarios.
+
+## Tarea 48 - Terminar traducción ES/EN/FR
+
+### Qué se hizo
+- Se añadieron claves de texto en los 3 strings.xml (alues, alues-en, alues-fr) para los textos visibles de las pantallas nuevas y mensajes de error de ViewModels. Los tres archivos mantienen los mismos nombres de claves.
+- Se sustituyeron textos hardcodeados por stringResource(Res.string...) en todas las pantallas de Screens/Dios y Screens/Humano, en los títulos de Navigation/AppNavHost.kt y Navigation/NavegacionDios.kt, y en el botón de Components/Componentes.kt.
+- Se tradujeron mensajes de error/validación de ViewModels usando getString(Res.string...) (suspend) en los 7 VMs indicados: LoginViewModel, RegistroViewModel, CrearHumanoVM, AsignarPruebasVM, FormularioPruebaVM, FormularioOraculoVM, ResolverPruebaVM.
+- mensajeDeError en Componentes.kt pasó a ser suspend y usa getString. Sus llamadas ya estaban en contexto de corrutina, por lo que no se tocaron otros VMs por ese cambio.
+- Las funciones alidar (y la validación inline de ResolverPruebaVM) se movieron a ejecutarse dentro de iewModelScope.launch para poder usar getString. Solo se cambió lo necesario.
+- No se tradujeron valores guardados en Firestore (sabiduria, puntual, libre, humano, oraculo, eliseos, 	artaro, etc.); se mantienen tal cual.
+
+### Archivos cambiados
+- shared/src/commonMain/composeResources/values/strings.xml
+- shared/src/commonMain/composeResources/values-en/strings.xml
+- shared/src/commonMain/composeResources/values-fr/strings.xml
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Components/Componentes.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Navigation/AppNavHost.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Navigation/NavegacionDios.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/InicioDios.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/PruebasDios.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/CrearHumano.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/AsignarPruebas.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/FormularioPrueba.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/FormularioOraculo.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Humano/InicioHumano.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Humano/PruebasHumano.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Humano/ResolverPrueba.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Humano/CaracteristicasHumano.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Humano/Fallecido.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Login/LoginViewModel.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Registro/RegistroViewModel.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/CrearHumanoVM.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/AsignarPruebasVM.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/FormularioPruebaVM.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Dios/FormularioOraculoVM.kt
+- shared/src/commonMain/kotlin/com/cifpvg/desafio2/Screens/Humano/ResolverPruebaVM.kt
+- LOG.md
+
+### Problemas y solución
+- mensajeDeError pasó a suspend para poder usar getString; no requirió cambios en otros VMs porque sus llamadas ya estaban dentro de corrutinas.
+- En AsignarPruebasVM y ResolverPruebaVM no había función alidar separada pero sí validaciones con textos antes del launch; se movieron dentro del iewModelScope.launch (cambio mínimo) para usar getString.
+- No hubo errores de compilación.
+
+### Comandos ejecutados
+- .\gradlew :desktopApp:compileKotlin -> BUILD SUCCESSFUL.
+- `="C:\Users\gabri\AppData\Local\Android\Sdk"; .\gradlew :androidApp:assembleDebug` -> BUILD SUCCESSFUL.
+
+### Comprobaciones
+- Compila Desktop (compileKotlin): sí.
+- Compila Android (assembleDebug): sí.
+- No se ejecutó la app (según indicación de la tarea). No se tocaron archivos fuera de los indicados.

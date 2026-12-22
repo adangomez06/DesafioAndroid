@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Humano
+﻿package com.cifpvg.desafio2.Screens.Humano
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +18,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.BotonCarga
 import com.cifpvg.desafio2.Components.TextoError
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.destino_resultado
+import desafio2.shared.generated.resources.has_superado_la_prueba
+import desafio2.shared.generated.resources.no_hay_ninguna_prueba_seleccionada
+import desafio2.shared.generated.resources.no_has_superado_la_prueba
+import desafio2.shared.generated.resources.responder
+import desafio2.shared.generated.resources.se_pone_a_prueba_tu
+import desafio2.shared.generated.resources.tu_respuesta
+import desafio2.shared.generated.resources.valora_del_1_al_5
+import desafio2.shared.generated.resources.volver_a_mis_pruebas
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ResolverPrueba(
@@ -27,7 +38,7 @@ fun ResolverPrueba(
     val prueba = vm.prueba
 
     if (prueba == null) {
-        Text("No hay ninguna prueba seleccionada")
+        Text(stringResource(Res.string.no_hay_ninguna_prueba_seleccionada))
         return
     }
 
@@ -39,22 +50,22 @@ fun ResolverPrueba(
         Text(prueba.descripcion)
 
         if (vm.superada == null) {
-            // Formulario, según el tipo de prueba
+            // Formulario, segǧn el tipo de prueba
             if (prueba.tipo == "puntual") {
-                Text("Se pone a prueba tu ${prueba.atributoObjetivo}")
+                Text(stringResource(Res.string.se_pone_a_prueba_tu, prueba.atributoObjetivo))
             }
 
             if (prueba.subtipo == "libre") {
                 OutlinedTextField(
                     value = vm.respuesta,
                     onValueChange = { vm.respuesta = it },
-                    label = { Text("Tu respuesta") },
+                    label = { Text(stringResource(Res.string.tu_respuesta)) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             if (prueba.subtipo == "valoracion") {
-                Text("Valora del 1 al 5")
+                Text(stringResource(Res.string.valora_del_1_al_5))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     for (numero in 1..5) {
                         RadioButton(
@@ -81,21 +92,21 @@ fun ResolverPrueba(
             TextoError(vm.error)
 
             BotonCarga(
-                texto = "Responder",
+                texto = stringResource(Res.string.responder),
                 cargando = vm.cargando,
                 onClick = { vm.resolver() }
             )
         } else {
             // Resultado
             if (vm.superada == true) {
-                Text("Has superado la prueba", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(Res.string.has_superado_la_prueba), style = MaterialTheme.typography.titleMedium)
             } else {
-                Text("No has superado la prueba", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(Res.string.no_has_superado_la_prueba), style = MaterialTheme.typography.titleMedium)
             }
-            Text("Destino: ${vm.destinoObtenido}")
+            Text(stringResource(Res.string.destino_resultado, vm.destinoObtenido))
 
             Button(onClick = onVolver) {
-                Text("Volver a mis pruebas")
+                Text(stringResource(Res.string.volver_a_mis_pruebas))
             }
         }
     }

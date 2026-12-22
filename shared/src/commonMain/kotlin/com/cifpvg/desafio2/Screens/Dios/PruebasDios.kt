@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,6 +22,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.TextoError
 import com.cifpvg.desafio2.Models.Prueba
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.dificultad
+import desafio2.shared.generated.resources.nueva_de_oraculo
+import desafio2.shared.generated.resources.nueva_puntual
+import desafio2.shared.generated.resources.todavia_no_has_creado_ninguna_prueba
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun PruebasDios(
@@ -42,10 +48,10 @@ fun PruebasDios(
     Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = onNuevaPuntual, modifier = Modifier.weight(1f)) {
-                Text("Nueva puntual")
+                Text(stringResource(Res.string.nueva_puntual))
             }
             Button(onClick = onNuevaOraculo, modifier = Modifier.weight(1f)) {
-                Text("Nueva de oráculo")
+                Text(stringResource(Res.string.nueva_de_oraculo))
             }
         }
 
@@ -59,7 +65,7 @@ fun PruebasDios(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (pruebas.isEmpty()) {
-                    item { Text("Todavía no has creado ninguna prueba") }
+                    item { Text(stringResource(Res.string.todavia_no_has_creado_ninguna_prueba)) }
                 }
                 items(pruebas) { prueba ->
                     TarjetaPruebaDios(prueba, onClick = { onEditar(prueba) })
@@ -75,7 +81,7 @@ private fun TarjetaPruebaDios(prueba: Prueba, onClick: () -> Unit) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(prueba.titulo, style = MaterialTheme.typography.titleMedium)
             Text(prueba.descripcion)
-            var detalle = "${prueba.tipo} · ${prueba.atributoObjetivo} · dificultad ${prueba.dificultad}%"
+            var detalle = "${prueba.tipo} · ${prueba.atributoObjetivo} · ${stringResource(Res.string.dificultad)} ${prueba.dificultad}%"
             if (prueba.tipo == "oraculo") {
                 detalle = "${prueba.tipo} · ${prueba.subtipo}"
             }

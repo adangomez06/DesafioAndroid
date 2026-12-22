@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Dios
+﻿package com.cifpvg.desafio2.Screens.Dios
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,10 +13,13 @@ import androidx.compose.ui.unit.dp
 import com.cifpvg.desafio2.Navigation.Destinations
 import com.cifpvg.desafio2.Session.SessionManager
 import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.asignar_pruebas
+import desafio2.shared.generated.resources.crear_humanos
 import desafio2.shared.generated.resources.home_dios
+import desafio2.shared.generated.resources.mis_pruebas
 import org.jetbrains.compose.resources.stringResource
 
-// Pantalla de inicio del dios. Cada función del dios tiene aquí un botón
+// Pantalla de inicio del dios. Cada funci��n del dios tiene aqu�� un bot��n
 @Composable
 fun InicioDios(onIr: (String) -> Unit) {
     val nombre = SessionManager.usuario?.nombre ?: ""
@@ -31,21 +34,21 @@ fun InicioDios(onIr: (String) -> Unit) {
             onClick = { onIr(Destinations.PRUEBAS_DIOS) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Mis pruebas")
+            Text(stringResource(Res.string.mis_pruebas))
         }
 
         Button(
             onClick = { onIr(Destinations.CREAR_HUMANO) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Crear humanos")
+            Text(stringResource(Res.string.crear_humanos))
         }
 
         Button(
             onClick = { onIr(Destinations.ASIGNAR_PRUEBAS) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Asignar pruebas")
+            Text(stringResource(Res.string.asignar_pruebas))
         }
     }
 }

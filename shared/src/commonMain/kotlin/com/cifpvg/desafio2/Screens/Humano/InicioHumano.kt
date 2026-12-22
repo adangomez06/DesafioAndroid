@@ -1,4 +1,4 @@
-package com.cifpvg.desafio2.Screens.Humano
+﻿package com.cifpvg.desafio2.Screens.Humano
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,6 +22,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cifpvg.desafio2.Components.DialogoInfo
 import com.cifpvg.desafio2.Components.TextoError
 import com.cifpvg.desafio2.Session.SessionManager
+import desafio2.shared.generated.resources.Res
+import desafio2.shared.generated.resources.aviso_pruebas_pendientes
+import desafio2.shared.generated.resources.bienvenido
+import desafio2.shared.generated.resources.no_tienes_pruebas_pendientes
+import desafio2.shared.generated.resources.pruebas_pendientes
+import desafio2.shared.generated.resources.tienes_1_prueba_pendiente
+import desafio2.shared.generated.resources.tienes_pruebas_pendientes
+import desafio2.shared.generated.resources.ver_mis_caracteristicas
+import desafio2.shared.generated.resources.ver_mis_pruebas
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun InicioHumano(
@@ -42,7 +52,7 @@ fun InicioHumano(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Bienvenido, ${usuario?.nombre}",
+            text = stringResource(Res.string.bienvenido, usuario?.nombre ?: ""),
             style = MaterialTheme.typography.headlineMedium
         )
 
@@ -51,22 +61,22 @@ fun InicioHumano(
         } else {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Pruebas pendientes", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(Res.string.pruebas_pendientes), style = MaterialTheme.typography.titleMedium)
 
                     if (pendientes == 0) {
-                        Text("No tienes pruebas pendientes")
+                        Text(stringResource(Res.string.no_tienes_pruebas_pendientes))
                     } else if (pendientes == 1) {
-                        Text("Tienes 1 prueba pendiente")
+                        Text(stringResource(Res.string.tienes_1_prueba_pendiente))
                     } else {
-                        Text("Tienes $pendientes pruebas pendientes")
+                        Text(stringResource(Res.string.tienes_pruebas_pendientes, pendientes))
                     }
                 }
             }
             Button(onClick = onVerPruebas) {
-                Text("Ver mis pruebas")
+                Text(stringResource(Res.string.ver_mis_pruebas))
             }
             Button(onClick = onVerCaracteristicas) {
-                Text("Ver mis características")
+                Text(stringResource(Res.string.ver_mis_caracteristicas))
             }
         }
 
@@ -75,8 +85,8 @@ fun InicioHumano(
 
     if (!cargando && pendientes > 0 && aviso) {
         DialogoInfo(
-            titulo = "Pruebas pendientes",
-            mensaje = "Los dioses te han enviado pruebas. Tienes $pendientes por resolver",
+            titulo = stringResource(Res.string.pruebas_pendientes),
+            mensaje = stringResource(Res.string.aviso_pruebas_pendientes, pendientes),
             onCerrar = { aviso = false }
         )
     }
