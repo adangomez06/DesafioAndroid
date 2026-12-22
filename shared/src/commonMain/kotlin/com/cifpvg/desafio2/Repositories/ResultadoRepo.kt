@@ -27,6 +27,7 @@ class ResultadoRepo {
             )
             resultados.add(resultado)
 
+            // Los campos nuevos de Usuario hay que añadirlos aquí también
             val humanoActualizado = Usuario(
                 humano.id,
                 humano.nombre,
@@ -35,7 +36,10 @@ class ResultadoRepo {
                 humano.rol,
                 humano.destino + destinoObtenido,
                 humano.diosProtectorId,
-                humano.atributos
+                humano.atributos,
+                estaVivo = humano.estaVivo,
+                fotoUrl = humano.fotoUrl,
+                fotoPublicId = humano.fotoPublicId
             )
             usuarios.document(humano.id).set(humanoActualizado)
 
