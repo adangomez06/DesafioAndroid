@@ -14,6 +14,7 @@ object Destinations {
     const val PRUEBAS_DIOS = "pruebas_dios"
     const val FORMULARIO_PRUEBA = "formulario_prueba"
     const val FORMULARIO_ORACULO = "formulario_oraculo"
+    const val CREAR_HUMANO = "crear_humano"
     const val CARACTERISTICAS = "caracteristicas"
 
     const val FALLECIDO = "fallecido"

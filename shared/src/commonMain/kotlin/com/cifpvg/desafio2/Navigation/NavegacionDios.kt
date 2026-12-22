@@ -4,6 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.cifpvg.desafio2.Components.LayoutPrincipal
+import com.cifpvg.desafio2.Screens.Dios.CrearHumano
 import com.cifpvg.desafio2.Screens.Dios.FormularioOraculo
 import com.cifpvg.desafio2.Screens.Dios.FormularioPrueba
 import com.cifpvg.desafio2.Screens.Dios.PruebasDios
@@ -68,6 +69,17 @@ fun NavGraphBuilder.rutasDios(navController: NavHostController) {
                 onGuardado = { navController.popBackStack() },
                 onVolver = { navController.popBackStack() }
             )
+        }
+    }
+
+    composable(Destinations.CREAR_HUMANO) {
+        LayoutPrincipal(
+            rutaActual = Destinations.CREAR_HUMANO,
+            titulo = "Crear humanos",
+            onNavegar = { navController.irA(it) },
+            onCerrarSesion = { navController.cerrarSesion() }
+        ) {
+            CrearHumano()
         }
     }
 }
