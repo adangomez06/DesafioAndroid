@@ -26,6 +26,7 @@ import com.cifpvg.desafio2.Session.SessionManager
 @Composable
 fun InicioHumano(
     onVerPruebas: () -> Unit,
+    onVerCaracteristicas: () -> Unit,
     vm: InicioHumanoVM = viewModel { InicioHumanoVM() }
 ) {
     val usuario = SessionManager.usuario
@@ -63,6 +64,9 @@ fun InicioHumano(
             }
             Button(onClick = onVerPruebas) {
                 Text("Ver mis pruebas")
+            }
+            Button(onClick = onVerCaracteristicas) {
+                Text("Ver mis características")
             }
         }
 
