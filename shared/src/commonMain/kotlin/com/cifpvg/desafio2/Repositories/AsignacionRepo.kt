@@ -24,4 +24,18 @@ class AsignacionRepo {
 
         return lista
     }
+    suspend fun marcarResuelta(humanoId: String, pruebaId: String) {
+        val docs = coleccion.get().documents
+
+        for (doc in docs) {
+            val asignacion: Asignacion = doc.data()
+            val mismoHumano = asignacion.humanoId == humanoId
+            val mismaPrueba = asignacion.pruebaId == pruebaId
+
+            if (mismoHumano && mismaPrueba && !asignacion.resuelta) {
+                coleccion.document(doc.id).set(Asignacion(humanoId, pruebaId, true))
+                return
+            }
+        }
+    }
 }
