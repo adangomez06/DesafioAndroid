@@ -10,4 +10,7 @@ object Destinations {
     const val PRUEBAS = "pruebas"
 
     const val RESOLVER = "resolver"
+
+    const val PRUEBAS_DIOS = "pruebas_dios"
+    const val FORMULARIO_PRUEBA = "formulario_prueba"
 }
