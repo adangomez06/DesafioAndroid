@@ -22,6 +22,7 @@ import com.cifpvg.desafio2.Screens.Humano.InicioHumano
 import com.cifpvg.desafio2.Screens.Humano.PruebasHumano
 import com.cifpvg.desafio2.Screens.Humano.ResolverPrueba
 import com.cifpvg.desafio2.Session.PruebaSeleccionada
+import com.cifpvg.desafio2.Screens.Humano.Fallecido
 
 @Composable
 fun AppNavHost() {
@@ -35,7 +36,7 @@ fun AppNavHost() {
                     navController.navigate(
                         when (rol) {
                             "dios" -> Destinations.HOME_DIOS
-                            else -> Destinations.HOME
+                            else -> if (SessionManager.usuario?.fallecido == true) Destinations.FALLECIDO else Destinations.HOME
                         }
                     ) {
                         popUpTo(Destinations.LOGIN) { inclusive = true }
@@ -130,6 +131,10 @@ fun AppNavHost() {
             ) {
                 CaracteristicasHumano()
             }
+        }
+
+        composable(Destinations.FALLECIDO) {
+            Fallecido(onCerrarSesion = { navController.cerrarSesion() })
         }
     }
 }

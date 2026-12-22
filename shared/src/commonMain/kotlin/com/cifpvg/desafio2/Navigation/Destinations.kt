@@ -12,4 +12,6 @@ object Destinations {
     const val RESOLVER = "resolver"
 
     const val CARACTERISTICAS = "caracteristicas"
+
+    const val FALLECIDO = "fallecido"
 }
